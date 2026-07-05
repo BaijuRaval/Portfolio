@@ -36,6 +36,41 @@
   --teal:#166fe5;
   --rose:#5aa7ff;
 }
+
+body.light{
+  --bg:#f7f9fc;
+  --bg2:#ffffff;
+  --surface:#f1f4f9;
+  --card:#ffffff;
+  --border:#d7dde8;
+  --border2:#c6cfdd;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --light:#374151;
+  --gold:#1877f2;
+  --gold2:#42a5ff;
+  --teal:#166fe5;
+  --rose:#5aa7ff;
+}
+
+
+
+body.light header{
+  background:rgba(255,255,255,0.95);
+  border-bottom:1px solid var(--border);
+}
+body.light header.scrolled{
+  background:rgba(255,255,255,1);
+}
+.theme-btn{
+  width:40px;height:40px;border:none;border-radius:50%;
+  cursor:pointer;background:var(--card);color:var(--text);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;transition:.3s;
+}
+.theme-btn:hover{transform:rotate(20deg);}
+
 html{scroll-behavior:smooth}
 body{
   background:var(--bg);
@@ -735,7 +770,7 @@ header.scrolled{background:rgba(13,12,10,0.96);}
 
 <header id="hdr">
   <div class="logo">Portfolio</div>
-  <div class="avail-pill"><div class="avail-dot"></div>Open to Work</div>
+  <div style="display:flex;align-items:center;gap:10px;"><button id="themeToggle" class="theme-btn"><i class="fas fa-sun"></i></button><div class="avail-pill"><div class="avail-dot"></div>Open to Work</div></div>
 </header>
 
 <!-- HERO -->
@@ -1164,5 +1199,22 @@ document.querySelectorAll('.exp-card,.skill-card,.contact-card,.lang-card').forE
   el.addEventListener('touchend', () => el.style.transform = '', {passive:true});
 });
 </script>
+
+<script>
+const themeBtn=document.getElementById("themeToggle");
+if(themeBtn){
+ if(localStorage.getItem("theme")==="light"){
+   document.body.classList.add("light");
+   themeBtn.innerHTML='<i class="fas fa-moon"></i>';
+ }
+ themeBtn.addEventListener("click",()=>{
+   document.body.classList.toggle("light");
+   const light=document.body.classList.contains("light");
+   localStorage.setItem("theme",light?"light":"dark");
+   themeBtn.innerHTML=light?'<i class="fas fa-moon"></i>':'<i class="fas fa-sun"></i>';
+ });
+}
+</script>
+
 </body>
 </html>
