@@ -1639,6 +1639,30 @@ if(themeBtn){
   document.getElementById('pjNext').onclick=()=>go(cur+1);
   cards.forEach(c=>c.querySelector('.pj-poster').onclick=()=>{view.querySelector('img').src=c.querySelector('img').getAttribute('src'); view.hidden=false;});
   view.onclick=()=>view.hidden=true;
+  // first visit: roll from the last card back to the first, to show that it slides
+  const end=()=>cards[cards.length-1].offsetLeft-cards[0].offsetLeft;
+  let stop=false, raf=0;
+  track.style.scrollSnapType='none';
+  track.scrollLeft=end();
+  const finish=()=>{stop=true; cancelAnimationFrame(raf); track.style.scrollSnapType=''; mark();};
+  ['pointerdown','touchstart','wheel'].forEach(e=>track.addEventListener(e,finish,{passive:true,once:true}));
+  ['pjPrev','pjNext'].forEach(id=>document.getElementById(id).addEventListener('pointerdown',finish,{once:true}));
+  const seen=new IntersectionObserver(([e])=>{
+    if(!e.isIntersecting) return;
+    seen.disconnect();
+    setTimeout(()=>{
+      if(stop) return;
+      const from=track.scrollLeft, t0=performance.now();
+      const step=now=>{
+        if(stop) return;
+        const p=Math.min((now-t0)/2200,1), ease=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+        track.scrollLeft=from*(1-ease);
+        if(p<1) raf=requestAnimationFrame(step); else finish();
+      };
+      raf=requestAnimationFrame(step);
+    },500);
+  },{threshold:.45});
+  seen.observe(track);
   mark();
 })();
 </script>
