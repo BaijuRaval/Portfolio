@@ -974,6 +974,29 @@ body{background:var(--bg);}
 .work-when{margin-bottom:6px;}
 .site-btn{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:12px;padding:13px;border-radius:50px;
   font-size:13px;font-weight:600;text-decoration:none;color:var(--text);border:1px solid #ff4d12;}
+
+/* ══ WHAT I DO ══ */
+#skills{overflow:hidden;}
+.do-strip{margin:-8px -24px 30px;padding:10px 0;overflow:hidden;transform:rotate(-3deg);background:linear-gradient(90deg,#ff6a2b,#e23a05);box-shadow:0 0 24px rgba(255,77,18,.45);}
+.do-strip>div{display:flex;width:max-content;animation:doMove 18s linear infinite;}
+.do-strip p{display:flex;gap:18px;padding-right:18px;font-size:14px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#fff;white-space:nowrap;}
+@keyframes doMove{to{transform:translateX(-50%);}}
+.do-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-bottom:18px;}
+.do-card{position:relative;overflow:hidden;padding:22px 18px 18px;border-radius:30px;background:var(--face);box-shadow:var(--lift);
+  opacity:0;animation:riseIn .7s ease forwards;animation-play-state:paused;}
+.do-card.visible{animation-play-state:running;}
+.do-num{position:absolute;top:-6px;right:16px;font-size:68px;font-weight:800;line-height:1.2;color:transparent;-webkit-text-stroke:1.5px rgba(255,77,18,.55);}
+.do-card h3{font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+.do-card p{font-size:12px;color:var(--muted);margin-bottom:16px;}
+.do-card ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.do-card li{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:50px;background:#17181d;box-shadow:var(--soft);}
+.do-card li i{width:30px;height:30px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;background:#ff4d12;}
+.do-card li span{font-size:11px;font-weight:500;line-height:1.35;}
+.do-card.power h3{font-size:15px;text-align:center;margin-bottom:16px;}
+.do-card.power ul{grid-template-columns:repeat(4,1fr);gap:6px;}
+.do-card.power li{flex-direction:column;text-align:center;padding:0;background:none;box-shadow:none;}
+.do-card.power li i{width:52px;height:52px;font-size:19px;color:#ff4d12;background:#17181d;box-shadow:0 0 0 2px #ff4d12,0 0 16px rgba(255,77,18,.4);}
+.do-card.power li span{font-size:9.5px;}
 </style>
 </head>
 <body>
@@ -1244,57 +1267,52 @@ body{background:var(--bg);}
   <div class="sec-eyebrow">02 — Skills</div>
   <h2 class="sec-title"><strong>What</strong> I <em>Do</em></h2>
 
-  <div class="skills-grid">
-    <div class="skill-card">
-      <div class="sc-head">
-        <div class="sc-icon gold-bg"><i class="fa-solid fa-graduation-cap"></i></div>
-        <div>
-          <div class="sc-title">Teaching &amp; Training</div>
-          <div class="sc-sub">Core expertise</div>
-        </div>
-      </div>
-      <div class="skill-tags">
-        <span class="stag gold">Concept-based Instruction</span>
-        <span class="stag gold">Doubt Solving</span>
-        <span class="stag gold">Lesson Planning</span>
-        <span class="stag gold">Personalized Learning</span>
-      </div>
-    </div>
+  <div class="do-strip" aria-hidden="true"><div><p><span>Teach</span><span>★</span><span>Build</span><span>★</span><span>Create</span><span>★</span><span>Teach</span><span>★</span><span>Build</span><span>★</span><span>Create</span><span>★</span><span>Teach</span><span>★</span><span>Build</span><span>★</span><span>Create</span><span>★</span></p><p><span>Teach</span><span>★</span><span>Build</span><span>★</span><span>Create</span><span>★</span><span>Teach</span><span>★</span><span>Build</span><span>★</span><span>Create</span><span>★</span><span>Teach</span><span>★</span><span>Build</span><span>★</span><span>Create</span><span>★</span></p></div></div>
 
-    <div class="skill-card">
-      <div class="sc-head">
-        <div class="sc-icon teal-bg"><i class="fa-solid fa-laptop-code"></i></div>
-        <div>
-          <div class="sc-title">Technical Skills</div>
-          <div class="sc-sub">Dev &amp; multimedia</div>
-        </div>
-      </div>
-      <div class="skill-tags">
-        <span class="stag teal">HTML</span>
-        <span class="stag teal">CSS</span>
-        <span class="stag teal">JavaScript</span>
-        <span class="stag teal">WebView Apps</span>
-        <span class="stag teal">Photo Editing</span>
-        <span class="stag teal">Audio Editing</span>
-        <span class="stag teal">Video Editing</span>
-      </div>
+  <div class="do-grid">
+    <div class="do-card">
+      <b class="do-num">01</b>
+      <h3>I Teach</h3>
+      <p>Hard topics made easy</p>
+      <ul>
+        <li><i class="fa-solid fa-lightbulb"></i><span>Concept-based Teaching</span></li>
+        <li><i class="fa-solid fa-circle-question"></i><span>Doubt Solving</span></li>
+        <li><i class="fa-solid fa-list-check"></i><span>Lesson Planning</span></li>
+        <li><i class="fa-solid fa-user-check"></i><span>Personalized Learning</span></li>
+      </ul>
     </div>
+    <div class="do-card">
+      <b class="do-num">02</b>
+      <h3>I Build</h3>
+      <p>Ideas turned into apps</p>
+      <ul>
+        <li><i class="fa-brands fa-html5"></i><span>HTML</span></li>
+        <li><i class="fa-brands fa-css3-alt"></i><span>CSS</span></li>
+        <li><i class="fa-brands fa-js"></i><span>JavaScript</span></li>
+        <li><i class="fa-solid fa-mobile-screen"></i><span>WebView Apps</span></li>
+      </ul>
+    </div>
+    <div class="do-card">
+      <b class="do-num">03</b>
+      <h3>I Create</h3>
+      <p>Media that looks and sounds good</p>
+      <ul>
+        <li><i class="fa-solid fa-image"></i><span>Photo Editing</span></li>
+        <li><i class="fa-solid fa-music"></i><span>Audio Editing</span></li>
+        <li><i class="fa-solid fa-video"></i><span>Video Editing</span></li>
+        <li><i class="fa-solid fa-pen-nib"></i><span>Graphics Design</span></li>
+      </ul>
+    </div>
+  </div>
 
-    <div class="skill-card">
-      <div class="sc-head">
-        <div class="sc-icon rose-bg"><i class="fa-solid fa-star"></i></div>
-        <div>
-          <div class="sc-title">Core Strengths</div>
-          <div class="sc-sub">Soft skills</div>
-        </div>
-      </div>
-      <div class="skill-tags">
-        <span class="stag rose">Communication</span>
-        <span class="stag rose">Patience</span>
-        <span class="stag rose">Time Management</span>
-        <span class="stag rose">Creative Problem Solving</span>
-      </div>
-    </div>
+  <div class="do-card power">
+    <h3>My Superpowers</h3>
+    <ul>
+      <li><i class="fa-solid fa-comments"></i><span>Communication</span></li>
+      <li><i class="fa-solid fa-hourglass-half"></i><span>Patience</span></li>
+      <li><i class="fa-solid fa-clock"></i><span>Time Management</span></li>
+      <li><i class="fa-solid fa-puzzle-piece"></i><span>Problem Solving</span></li>
+    </ul>
   </div>
 </section>
 
@@ -1512,7 +1530,7 @@ const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: 0.12 });
 
-document.querySelectorAll('.stat-cell, .work-card, .skill-card, .edu-item, .lang-card').forEach(el => obs.observe(el));
+document.querySelectorAll('.stat-cell, .work-card, .do-card, .edu-item, .lang-card').forEach(el => obs.observe(el));
 
 // ── COUNTER ANIMATION ──
 const counterObs = new IntersectionObserver(entries => {
