@@ -1641,25 +1641,24 @@ if(themeBtn){
   view.onclick=()=>view.hidden=true;
   // first visit: roll from the last card back to the first, to show that it slides
   const end=()=>cards[cards.length-1].offsetLeft-cards[0].offsetLeft;
-  let stop=false, raf=0;
+  const nav=document.querySelector('.pj-nav');
   track.style.scrollSnapType='none';
   track.scrollLeft=end();
-  const finish=()=>{stop=true; cancelAnimationFrame(raf); track.style.scrollSnapType=''; mark();};
-  ['pointerdown','touchstart','wheel'].forEach(e=>track.addEventListener(e,finish,{passive:true,once:true}));
-  ['pjPrev','pjNext'].forEach(id=>document.getElementById(id).addEventListener('pointerdown',finish,{once:true}));
+  // lock touch and arrows while it plays, so it always completes
+  const lock=on=>{track.style.overflowX=on?'hidden':''; track.style.pointerEvents=nav.style.pointerEvents=on?'none':'';};
+  const finish=()=>{lock(false); track.style.scrollSnapType=''; mark();};
   const seen=new IntersectionObserver(([e])=>{
     if(!e.isIntersecting) return;
     seen.disconnect();
+    lock(true);
     setTimeout(()=>{
-      if(stop) return;
       const from=track.scrollLeft, t0=performance.now();
       const step=now=>{
-        if(stop) return;
         const p=Math.min((now-t0)/2200,1), ease=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
         track.scrollLeft=from*(1-ease);
-        if(p<1) raf=requestAnimationFrame(step); else finish();
+        if(p<1) requestAnimationFrame(step); else finish();
       };
-      raf=requestAnimationFrame(step);
+      requestAnimationFrame(step);
     },500);
   },{threshold:.45});
   seen.observe(track);
