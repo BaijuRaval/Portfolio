@@ -1030,6 +1030,30 @@ body{background:var(--bg);}
 .pj-view[hidden]{display:none;}
 .pj-view img{max-width:100%;max-height:100%;border-radius:16px;}
 .pj-view i{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:#ff4d12;color:#fff;display:flex;align-items:center;justify-content:center;}
+
+/* ══ EDUCATION: LEVEL MAP ══ */
+.lv-map{max-width:460px;margin:0 auto;}
+.lv{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:86%;padding-bottom:34px;opacity:0;animation:riseIn .7s ease forwards;animation-play-state:paused;}
+.lv.visible{animation-play-state:running;}
+.lv.right{margin-left:auto;align-items:flex-end;}
+.lv.boss{width:100%;align-items:center;padding-bottom:0;}
+.lv-badge{position:relative;z-index:2;width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;
+  color:#ff4d12;background:var(--card);border:3px solid #ff4d12;box-shadow:0 0 22px rgba(255,77,18,.45);margin:0 18px -26px;}
+.lv.boss .lv-badge{width:80px;height:80px;font-size:30px;color:#fff;background:linear-gradient(145deg,#ff6a2b,#e23a05);border-color:#ffb08a;animation:lvBounce 2s ease-in-out infinite;}
+@keyframes lvBounce{50%{transform:translateY(-8px) rotate(-6deg);}}
+.lv-card{width:100%;padding:38px 20px 18px;border-radius:30px;background:var(--face);box-shadow:var(--lift);}
+.lv.boss .lv-card{text-align:center;border:2px solid #ff4d12;box-shadow:0 0 30px rgba(255,77,18,.3);}
+.lv-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;}
+.lv-top b{color:#ff4d12;}
+.lv-top span{color:var(--muted);}
+.lv h3{font-size:17px;font-weight:700;line-height:1.35;}
+.lv p{font-size:12px;color:var(--muted);margin:4px 0 12px;}
+.lv em{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:10px;font-weight:600;padding:6px 12px;border-radius:50px;background:#17181d;box-shadow:var(--dent);}
+.lv em i{color:#22c55e;}
+/* dotted road between levels */
+.lv:not(.boss)::after{content:'';position:absolute;bottom:0;left:58%;height:34px;border-left:4px dotted #ff4d12;}
+.lv.right::after{left:42%;}
+.lv:not(.boss) .lv-card{position:relative;z-index:1;}
 </style>
 </head>
 <body>
@@ -1281,23 +1305,34 @@ body{background:var(--bg);}
 <!-- EDUCATION -->
 <section class="section" id="education" style="padding-bottom:32px">
   <div class="sec-eyebrow">03 — Education</div>
-  <h2 class="sec-title"><strong>My</strong> <em>Background</em></h2>
+  <h2 class="sec-title"><strong>My</strong> <em>Journey</em></h2>
 
-  <div class="edu-timeline">
-    <div class="edu-item">
-      <div class="edu-node"><i class="fa-solid fa-graduation-cap"></i></div>
-      <div class="edu-body">
-        <div class="edu-degree">Bachelor of Computer Applications</div>
-        <div class="edu-school">Savjani College, Veraval</div>
-        <div class="edu-year">2012</div>
+  <div class="lv-map">
+    <div class="lv ">
+      <div class="lv-badge"><i class="fa-solid fa-school"></i></div>
+      <div class="lv-card">
+        <div class="lv-top"><b>Level 1</b><span>Before 2012</span></div>
+        <h3>Higher Secondary</h3>
+        <p>Aditya Birla Higher Secondary School, Veraval</p>
+        <em><i class="fa-solid fa-circle-check"></i> Base unlocked</em>
       </div>
     </div>
-    <div class="edu-item">
-      <div class="edu-node"><i class="fa-solid fa-school"></i></div>
-      <div class="edu-body">
-        <div class="edu-degree">Higher Secondary Schooling</div>
-        <div class="edu-school">Aditya Birla Higher Secondary School, Veraval</div>
-        <div class="edu-year">Pre–2012</div>
+    <div class="lv right">
+      <div class="lv-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="lv-card">
+        <div class="lv-top"><b>Level 2</b><span>2012</span></div>
+        <h3>Bachelor of Computer Applications</h3>
+        <p>Savjani College, Veraval</p>
+        <em><i class="fa-solid fa-circle-check"></i> Degree unlocked</em>
+      </div>
+    </div>
+    <div class="lv boss">
+      <div class="lv-badge"><i class="fa-solid fa-crown"></i></div>
+      <div class="lv-card">
+        <div class="lv-top"><b>Boss Level</b><span>2021 – Now</span></div>
+        <h3>Tutor and Developer</h3>
+        <p>Leorus Classes and Leorus Tech</p>
+        <em><i class="fa-solid fa-circle-check"></i> Now playing</em>
       </div>
     </div>
   </div>
@@ -1490,7 +1525,7 @@ const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: 0.12 });
 
-document.querySelectorAll('.stat-cell, .work-card, .do-card, .edu-item, .lang-card').forEach(el => obs.observe(el));
+document.querySelectorAll('.stat-cell, .work-card, .do-card, .lv, .lang-card').forEach(el => obs.observe(el));
 
 // ── COUNTER ANIMATION ──
 const counterObs = new IntersectionObserver(entries => {
