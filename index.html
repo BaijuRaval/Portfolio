@@ -997,6 +997,39 @@ body{background:var(--bg);}
 .do-card.power li{flex-direction:column;text-align:center;padding:0;background:none;box-shadow:none;}
 .do-card.power li i{width:52px;height:52px;font-size:19px;color:#ff4d12;background:#17181d;box-shadow:0 0 0 2px #ff4d12,0 0 16px rgba(255,77,18,.4);}
 .do-card.power li span{font-size:9.5px;}
+
+/* ══ PROJECTS: SWIPE DECK ══ */
+#projects{overflow:hidden;}
+.pj-track{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  margin:0 -20px;padding:10px max(11vw,calc(50% - 170px)) 30px;}
+.pj-track::-webkit-scrollbar{display:none;}
+.pj{flex:0 0 min(78vw,340px);scroll-snap-align:center;text-align:center;padding:12px 12px 18px;border-radius:34px;background:var(--face);
+  box-shadow:var(--lift);border:1px solid transparent;transform:scale(.92);opacity:.55;transition:transform .35s,opacity .35s,border-color .35s;}
+.pj.on{transform:scale(1);opacity:1;border-color:rgba(255,77,18,.7);box-shadow:0 0 28px rgba(255,77,18,.28);}
+.pj button,.pj-nav button,.pj-view{font-family:inherit;cursor:pointer;border:none;}
+.pj-poster{position:relative;display:block;width:100%;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#000;padding:0;}
+.pj-poster img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
+.pj-num,.pj-zoom{position:absolute;bottom:10px;border-radius:50px;background:rgba(8,9,11,.85);color:#fff;}
+.pj-num{left:10px;font-size:18px;font-weight:800;padding:4px 16px;color:#ff4d12;}
+.pj-zoom{right:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:13px;}
+.pj-icon{position:relative;width:54px;height:54px;margin:-8px auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:21px;color:#fff;background:linear-gradient(145deg,#ff6a2b,#e23a05);border:4px solid var(--card);}
+.pj h3{font-size:14px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.4;min-height:40px;}
+.pj-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 12px;}
+.pj-chips span{font-size:10px;padding:5px 11px;border-radius:50px;background:#17181d;box-shadow:var(--dent);color:var(--light);}
+.pj summary{font-size:11px;color:#ff7a3c;cursor:pointer;margin-bottom:12px;}
+.pj details p{font-size:11.5px;line-height:1.7;color:var(--muted);margin-bottom:14px;}
+.pj-demo{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:50px;font-size:13px;font-weight:600;
+  text-decoration:none;color:#fff;background:linear-gradient(145deg,#ff6a2b,#e23a05);}
+.pj-nav{display:flex;align-items:center;justify-content:center;gap:18px;}
+.pj-nav>button{width:46px;height:46px;border-radius:50%;background:var(--card);color:#ff4d12;box-shadow:var(--soft);}
+.pj-dots{display:flex;gap:7px;}
+.pj-dots i{width:8px;height:8px;border-radius:8px;background:#3d414b;transition:.3s;}
+.pj-dots i.on{width:24px;background:#ff4d12;}
+.pj-view{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.95);display:flex;align-items:center;justify-content:center;padding:16px;}
+.pj-view[hidden]{display:none;}
+.pj-view img{max-width:100%;max-height:100%;border-radius:16px;}
+.pj-view i{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:#ff4d12;color:#fff;display:flex;align-items:center;justify-content:center;}
 </style>
 </head>
 <body>
@@ -1105,158 +1138,85 @@ body{background:var(--bg);}
   <div class="sec-eyebrow">Portfolio</div>
   <h2 class="sec-title">Featured <em>Projects</em></h2>
 
-  <div class="projects-grid">
+  <div class="pj-track" id="pjTrack">
+    <article class="pj">
+      <button type="button" class="pj-poster" aria-label="See full poster of Bill Generator App">
+        <img src="1.png" alt="Bill Generator App poster" loading="lazy">
+        <span class="pj-num">01</span>
+        <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
+      </button>
+      <div class="pj-icon"><i class="fa-solid fa-file-invoice"></i></div>
+      <h3>Bill Generator App</h3>
+      <div class="pj-chips"><span>PDF bills</span><span>WhatsApp share</span><span>Customers</span></div>
+      <details><summary>About this app</summary><p>A smart billing and invoicing solution for retailers and small businesses. Create professional invoices, manage customers and products, generate PDF bills, share invoices via WhatsApp, and track business transactions from a single dashboard.</p></details>
+      <a class="pj-demo" href="https://baijuraval.github.io/Billbook/" target="_blank" rel="noopener"><i class="fa-solid fa-rocket"></i> Live Demo</a>
+    </article>
+    <article class="pj">
+      <button type="button" class="pj-poster" aria-label="See full poster of Tuition Management App">
+        <img src="2.png" alt="Tuition Management App poster" loading="lazy">
+        <span class="pj-num">02</span>
+        <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
+      </button>
+      <div class="pj-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+      <h3>Tuition Management App</h3>
+      <div class="pj-chips"><span>Attendance</span><span>Fees</span><span>Reports</span></div>
+      <details><summary>About this app</summary><p>An all-in-one tuition and coaching class management platform. Manage student records, attendance, fees, reports, and class operations with an easy-to-use dashboard designed for tutors and educational institutes.</p></details>
+      <a class="pj-demo" href="https://baijuraval.github.io/TutorManager/" target="_blank" rel="noopener"><i class="fa-solid fa-rocket"></i> Live Demo</a>
+    </article>
+    <article class="pj">
+      <button type="button" class="pj-poster" aria-label="See full poster of Money Tracking App">
+        <img src="3.png" alt="Money Tracking App poster" loading="lazy">
+        <span class="pj-num">03</span>
+        <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
+      </button>
+      <div class="pj-icon"><i class="fa-solid fa-wallet"></i></div>
+      <h3>Money Tracking App</h3>
+      <div class="pj-chips"><span>Income</span><span>Expenses</span><span>Analytics</span></div>
+      <details><summary>About this app</summary><p>A personal and business finance management application for tracking income, expenses, cash flow, transfers, and credit accounts. Gain better financial control with detailed reports, analytics, and transaction history.</p></details>
+      <a class="pj-demo" href="https://baijuraval.github.io/Moneylog/" target="_blank" rel="noopener"><i class="fa-solid fa-rocket"></i> Live Demo</a>
+    </article>
+    <article class="pj">
+      <button type="button" class="pj-poster" aria-label="See full poster of Panditji Work Management App">
+        <img src="4.png" alt="Panditji Work Management App poster" loading="lazy">
+        <span class="pj-num">04</span>
+        <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
+      </button>
+      <div class="pj-icon"><i class="fa-solid fa-om"></i></div>
+      <h3>Panditji Work Management App</h3>
+      <div class="pj-chips"><span>Puja bookings</span><span>Samagri list</span><span>PDF reports</span></div>
+      <details><summary>About this app</summary><p>A dedicated management system for priests and spiritual service providers. Organize puja bookings, yajman details, samagri lists, donations, visit records, and generate PDF reports for seamless daily operations.</p></details>
+      <a class="pj-demo" href="https://baijuraval.github.io/Vedpuja/" target="_blank" rel="noopener"><i class="fa-solid fa-rocket"></i> Live Demo</a>
+    </article>
+    <article class="pj">
+      <button type="button" class="pj-poster" aria-label="See full poster of Astrology App">
+        <img src="5.png" alt="Astrology App poster" loading="lazy">
+        <span class="pj-num">05</span>
+        <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
+      </button>
+      <div class="pj-icon"><i class="fa-solid fa-sun"></i></div>
+      <h3>Astrology App</h3>
+      <div class="pj-chips"><span>Kundali</span><span>Dasha</span><span>Download report</span></div>
+      <details><summary>About this app</summary><p>A comprehensive Vedic astrology platform that generates detailed birth charts (Kundali), planetary positions, Dasha analysis, and astrological insights. Explore personality traits, career prospects, relationships, life events, and downloadable birth chart reports.</p></details>
+      <a class="pj-demo" href="https://baijuraval.github.io/Vedpuja/kundali.html" target="_blank" rel="noopener"><i class="fa-solid fa-rocket"></i> Live Demo</a>
+    </article>
+    <article class="pj">
+      <button type="button" class="pj-poster" aria-label="See full poster of Notes App">
+        <img src="6.png" alt="Notes App poster" loading="lazy">
+        <span class="pj-num">06</span>
+        <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
+      </button>
+      <div class="pj-icon"><i class="fa-solid fa-note-sticky"></i></div>
+      <h3>Notes App</h3>
+      <div class="pj-chips"><span>Folders</span><span>Offline</span><span>Backup</span></div>
+      <details><summary>About this app</summary><p>Noty is a clean and powerful note-taking app designed to help users capture ideas, organize notes by subjects and folders, search content quickly, and manage knowledge efficiently. It features starred notes, subject-wise organization, JSON backup & restore, offline storage, and customizable light, dark, and system themes—all within a simple, user-friendly interface.</p></details>
+      <a class="pj-demo" href="https://baijuraval.github.io/Noty/" target="_blank" rel="noopener"><i class="fa-solid fa-rocket"></i> Live Demo</a>
+    </article>
+  </div>
 
-    <!-- Project 1 -->
-    <div class="project-card">
-      <img src="1.png" alt="Project Screenshot" class="project-img">
-
-      <div class="project-content">
-        <h3 class="project-title">Bill Generator App</h3>
-
-        <p class="project-desc">
-          A smart billing and invoicing solution for retailers and small businesses. Create professional invoices, manage customers and products, generate PDF bills, share invoices via WhatsApp, and track business transactions from a single dashboard.
-        </p>
-
-        <div class="project-tech">
-          <span>Html</span>
-          <span>Css</span>
-          <span>JavaScript</span>
-        </div>
-
-        <div class="project-links">
-          <a href="https://baijuraval.github.io/Billbook/" target="_blank">
-            <i class="fas fa-globe"></i> Live Demo
-          </a>
-        </div>
-      </div>
-    </div>
-    
-        <!-- Project 2 -->
-    <div class="project-card">
-      <img src="2.png" alt="Project Screenshot" class="project-img">
-
-      <div class="project-content">
-        <h3 class="project-title">Tuition Management App</h3>
-
-        <p class="project-desc"> 
-          An all-in-one tuition and coaching class management platform. Manage student records, attendance, fees, reports, and class operations with an easy-to-use dashboard designed for tutors and educational institutes.
-        </p>
-
-        <div class="project-tech">
-          <span>Html</span>
-          <span>Css</span>
-          <span>JavaScript</span>
-        </div>
-
-        <div class="project-links">
-          <a href="https://baijuraval.github.io/TutorManager/" target="_blank">
-            <i class="fas fa-globe"></i> Live Demo
-          </a>
-        </div>
-      </div>
-    </div>
-    
-        <!-- Project 3 -->
-    <div class="project-card">
-      <img src="3.png" alt="Project Screenshot" class="project-img">
-
-      <div class="project-content">
-        <h3 class="project-title">Money Tracking App</h3>
-
-        <p class="project-desc">
-          A personal and business finance management application for tracking income, expenses, cash flow, transfers, and credit accounts. Gain better financial control with detailed reports, analytics, and transaction history.
-        </p>
-
-        <div class="project-tech">
-          <span>Html</span>
-          <span>Css</span>
-          <span>JavaScript</span>
-        </div>
- 
-        <div class="project-links">
-          <a href="https://baijuraval.github.io/Moneylog/" target="_blank">
-            <i class="fas fa-globe"></i> Live Demo
-          </a>
-        </div>
-      </div>
-    </div>
-
-        <!-- Project 4 -->
-    <div class="project-card">
-      <img src="4.png" alt="Project Screenshot" class="project-img">
-
-      <div class="project-content">
-        <h3 class="project-title">Panditji Work Management App</h3>
- 
-        <p class="project-desc">
-          A dedicated management system for priests and spiritual service providers. Organize puja bookings, yajman details, samagri lists, donations, visit records, and generate PDF reports for seamless daily operations.
-        </p>
-
-        <div class="project-tech">
-          <span>Html</span>
-          <span>Css</span>
-          <span>JavaScript</span>
-        </div>
-
-        <div class="project-links">
-          <a href="https://baijuraval.github.io/Vedpuja/" target="_blank">
-            <i class="fas fa-globe"></i> Live Demo
-          </a>
-        </div>
-      </div>
-    </div>
-    
-        <!-- Project 5 -->
-    <div class="project-card">
-      <img src="5.png" alt="Project Screenshot" class="project-img">
-
-      <div class="project-content">
-        <h3 class="project-title">Astrology App</h3>
-
-        <p class="project-desc">
-          A comprehensive Vedic astrology platform that generates detailed birth charts (Kundali), planetary positions, Dasha analysis, and astrological insights. Explore personality traits, career prospects, relationships, life events, and downloadable birth chart reports.
-        </p>
-
-        <div class="project-tech">
-          <span>Html</span>
-          <span>Css</span>
-          <span>JavaScript</span>
-        </div>
-
-        <div class="project-links">
-          <a href="https://baijuraval.github.io/Vedpuja/kundali.html" target="_blank">
-            <i class="fas fa-globe"></i> Live Demo
-          </a>
-        </div>
-      </div>
-    </div>
-    
-    <!-- Project 6 -->
-    <div class="project-card">
-      <img src="6.png" alt="Project Screenshot" class="project-img">
-
-      <div class="project-content">
-        <h3 class="project-title">Notes App</h3>
-
-        <p class="project-desc">
-          Noty is a clean and powerful note-taking app designed to help users capture ideas, organize notes by subjects and folders, search content quickly, and manage knowledge efficiently. It features starred notes, subject-wise organization, JSON backup & restore, offline storage, and customizable light, dark, and system themes—all within a simple, user-friendly interface.
-        </p>
-
-        <div class="project-tech">
-          <span>Html</span>
-          <span>Css</span>
-          <span>JavaScript</span>
-        </div>
-
-        <div class="project-links">
-          <a href="https://baijuraval.github.io/Noty/" target="_blank">
-            <i class="fas fa-globe"></i> Live Demo
-          </a>
-        </div>
-      </div>
-    </div>
-    
+  <div class="pj-nav">
+    <button type="button" id="pjPrev" aria-label="Previous project"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="pj-dots" id="pjDots"></div>
+    <button type="button" id="pjNext" aria-label="Next project"><i class="fa-solid fa-arrow-right"></i></button>
   </div>
 </section>
 
@@ -1588,6 +1548,31 @@ if(themeBtn){
    themeBtn.innerHTML=light?'<i class="fas fa-moon"></i>':'<i class="fas fa-sun"></i>';
  });
 }
+</script>
+
+<button type="button" class="pj-view" id="pjView" aria-label="Close poster" hidden><img alt=""><i class="fa-solid fa-xmark"></i></button>
+<script>
+// ── PROJECT SWIPE DECK ──
+(()=>{
+  const track=document.getElementById('pjTrack'), cards=[...track.children], dots=document.getElementById('pjDots'), view=document.getElementById('pjView');
+  let cur=0;
+  cards.forEach(()=>dots.appendChild(document.createElement('i')));
+  function mark(){
+    const mid=track.scrollLeft+track.clientWidth/2;
+    const off=c=>Math.abs(c.offsetLeft-cards[0].offsetLeft+cards[0].clientWidth/2+parseFloat(getComputedStyle(track).paddingLeft)-mid);
+    cur=cards.reduce((best,c,k)=>off(c)<off(cards[best])?k:best,0);
+    cards.forEach((c,k)=>c.classList.toggle('on',k===cur));
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur));
+  }
+  const go=k=>{const n=(k+cards.length)%cards.length;
+    track.scrollTo({left:cards[n].offsetLeft-cards[0].offsetLeft,behavior:'smooth'});};
+  track.addEventListener('scroll',mark,{passive:true});
+  document.getElementById('pjPrev').onclick=()=>go(cur-1);
+  document.getElementById('pjNext').onclick=()=>go(cur+1);
+  cards.forEach(c=>c.querySelector('.pj-poster').onclick=()=>{view.querySelector('img').src=c.querySelector('img').getAttribute('src'); view.hidden=false;});
+  view.onclick=()=>view.hidden=true;
+  mark();
+})();
 </script>
 
 </body>
