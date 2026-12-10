@@ -936,6 +936,12 @@ body{background:var(--bg);}
 .img-ring-mask{background:#08090b;}
 .img-ring{background:conic-gradient(#ff4d12 0 90deg,#08090b 0);}
 .bnav{background:rgba(8,9,11,.96);}
+
+/* ══ COVER AT TOP, SOLID BG, ROLE PILL ══ */
+.hero{min-height:0;justify-content:flex-start;padding-top:0;padding-bottom:40px;}
+#bgCanvas,.particles,body::after,.contact-section::before,.contact-section::after{display:none;}
+.fb-profile-text .profile-role{display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 16px;
+  border-radius:50px;background:var(--card);box-shadow:var(--lift);color:var(--text);font-size:11px;white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -964,7 +970,6 @@ body{background:var(--bg);}
   </div>
 
   <div class="fb-profile-text">
-    <div class="location-tag"><i class="fa-solid fa-location-dot"></i> Veraval, Gujarat</div>
     <div class="profile-role">
       <span class="role-dot"></span>
       Educator · Developer
