@@ -30,11 +30,11 @@
   --muted:#b0b8c4;
   --light:#d8dee8;
 
-  --gold:#1877f2;     /* Facebook Blue */
-  --gold2:#42a5ff;    /* Lighter Blue */
+  --gold:#ff4d12;     /* Facebook Blue */
+  --gold2:#ff7a3c;    /* Lighter Blue */
 
-  --teal:#166fe5;
-  --rose:#5aa7ff;
+  --teal:#e23a05;
+  --rose:#ff9a66;
 }
 
 body.light{
@@ -47,10 +47,10 @@ body.light{
   --text:#1f2937;
   --muted:#6b7280;
   --light:#374151;
-  --gold:#1877f2;
-  --gold2:#42a5ff;
-  --teal:#166fe5;
-  --rose:#5aa7ff;
+  --gold:#ff4d12;
+  --gold2:#ff7a3c;
+  --teal:#e23a05;
+  --rose:#ff9a66;
 }
 
 
@@ -106,7 +106,7 @@ body::after{
 .fb-banner-cover{
   width:100%;
   height:160px;
-  background:linear-gradient(180deg,#1877f2 0%,#166fe5 40%,#0d1b35 100%);
+  background:linear-gradient(180deg,#ff4d12 0%,#e23a05 40%,#1d1f24 100%);
   display:flex;align-items:flex-start;justify-content:center;
   padding:18px 24px 0;
   position:relative;
@@ -115,7 +115,7 @@ body::after{
 .fb-banner-cover::before{
   content:'';
   position:absolute;inset:0;
-  background:radial-gradient(ellipse at 30% 50%,rgba(66,165,255,0.3),transparent 60%);
+  background:radial-gradient(ellipse at 30% 50%,rgba(255,122,60,0.3),transparent 60%);
 }
 .fb-banner-name{
   font-family:'Poppins',sans-serif;
@@ -181,14 +181,14 @@ body::after{
 }
 .ring{
   position:absolute;border-radius:50%;
-  border:1px solid rgba(212,168,75,0.12);
+  border:1px solid rgba(255,77,18,0.12);
   top:50%;left:50%;transform:translate(-50%,-50%);
   animation:ringExpand 4s ease-in-out infinite;
 }
 .ring:nth-child(1){width:80px;height:80px;animation-delay:0s;}
-.ring:nth-child(2){width:140px;height:140px;animation-delay:0.6s;border-color:rgba(58,184,160,0.1);}
+.ring:nth-child(2){width:140px;height:140px;animation-delay:0.6s;border-color:rgba(255,122,60,0.1);}
 .ring:nth-child(3){width:200px;height:200px;animation-delay:1.2s;}
-.ring:nth-child(4){width:260px;height:260px;animation-delay:1.8s;border-color:rgba(58,184,160,0.07);}
+.ring:nth-child(4){width:260px;height:260px;animation-delay:1.8s;border-color:rgba(255,122,60,0.07);}
 @keyframes ringExpand{
   0%,100%{opacity:0.3;transform:translate(-50%,-50%) scale(1);}
   50%{opacity:0.7;transform:translate(-50%,-50%) scale(1.04);}
@@ -354,10 +354,10 @@ body::after{
 
 .btn-gold{
   background:linear-gradient(135deg,var(--gold),var(--gold2));
-  color:#1a1400;
-  box-shadow:0 4px 20px rgba(212,168,75,0.3);
+  color:#ffffff;
+  box-shadow:0 4px 20px rgba(255,77,18,0.3);
 }
-.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(212,168,75,0.4);}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,77,18,0.4);}
 
 .btn-ghost{
   background:transparent;color:var(--text);
@@ -430,8 +430,8 @@ body::after{
 }
 .exp-card.visible{animation-play-state:running;}
 .exp-card:hover{
-  border-color:rgba(212,168,75,0.35);
-  box-shadow:0 8px 40px rgba(212,168,75,0.08);
+  border-color:rgba(255,77,18,0.35);
+  box-shadow:0 8px 40px rgba(255,77,18,0.08);
   transform:translateY(-2px);
 }
 .exp-card::before{
@@ -446,8 +446,8 @@ body::after{
 }
 .exp-icon-wrap{
   width:44px;height:44px;border-radius:10px;
-  background:linear-gradient(135deg,rgba(212,168,75,0.15),rgba(58,184,160,0.1));
-  border:1px solid rgba(212,168,75,0.2);
+  background:linear-gradient(135deg,rgba(255,77,18,0.15),rgba(255,122,60,0.1));
+  border:1px solid rgba(255,77,18,0.2);
   display:flex;align-items:center;justify-content:center;
   font-size:20px;flex-shrink:0;
   animation:iconSpin 8s ease-in-out infinite;
@@ -470,8 +470,8 @@ body::after{
 .exp-badge{
   font-size:9px;font-weight:600;
   color:var(--teal);
-  background:rgba(58,184,160,0.12);
-  border:1px solid rgba(58,184,160,0.25);
+  background:rgba(255,122,60,0.12);
+  border:1px solid rgba(255,122,60,0.25);
   padding:4px 10px;border-radius:50px;
   letter-spacing:0.07em;white-space:nowrap;
   display:flex;align-items:center;gap:5px;
@@ -519,17 +519,17 @@ body::after{
 .skill-card.visible{animation-play-state:running;}
 .skill-card:nth-child(2){animation-delay:0.1s;}
 .skill-card:nth-child(3){animation-delay:0.2s;}
-.skill-card:hover{border-color:rgba(212,168,75,0.25);transform:translateY(-1px);}
+.skill-card:hover{border-color:rgba(255,77,18,0.25);transform:translateY(-1px);}
 
 .skill-card::after{
   content:'';position:absolute;
   top:0;right:0;
   width:60px;height:60px;
   border-radius:0 14px 0 60px;
-  background:rgba(212,168,75,0.04);
+  background:rgba(255,77,18,0.04);
   transition:all 0.4s;
 }
-.skill-card:hover::after{width:100px;height:100px;background:rgba(212,168,75,0.06);}
+.skill-card:hover::after{width:100px;height:100px;background:rgba(255,77,18,0.06);}
 
 .sc-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
 .sc-icon{
@@ -538,9 +538,9 @@ body::after{
   font-size:18px;flex-shrink:0;
   position:relative;
 }
-.sc-icon.gold-bg{background:rgba(212,168,75,0.12);border:1px solid rgba(212,168,75,0.2);}
-.sc-icon.teal-bg{background:rgba(58,184,160,0.12);border:1px solid rgba(58,184,160,0.2);}
-.sc-icon.rose-bg{background:rgba(212,90,75,0.12);border:1px solid rgba(212,90,75,0.2);}
+.sc-icon.gold-bg{background:rgba(255,77,18,0.12);border:1px solid rgba(255,77,18,0.2);}
+.sc-icon.teal-bg{background:rgba(255,122,60,0.12);border:1px solid rgba(255,122,60,0.2);}
+.sc-icon.rose-bg{background:rgba(255,160,100,0.12);border:1px solid rgba(255,160,100,0.2);}
 
 .sc-title{font-size:14px;font-weight:600;color:var(--text);}
 .sc-sub{font-size:11px;color:var(--muted);margin-top:1px;}
@@ -552,9 +552,9 @@ body::after{
   transition:all 0.2s;cursor:default;
   font-weight:500;letter-spacing:0.03em;
 }
-.stag.gold{background:rgba(212,168,75,0.1);border:1px solid rgba(212,168,75,0.25);color:var(--gold2);}
-.stag.teal{background:rgba(58,184,160,0.1);border:1px solid rgba(58,184,160,0.25);color:var(--teal);}
-.stag.rose{background:rgba(212,90,75,0.1);border:1px solid rgba(212,90,75,0.25);color:#e87a6a;}
+.stag.gold{background:rgba(255,77,18,0.1);border:1px solid rgba(255,77,18,0.25);color:var(--gold2);}
+.stag.teal{background:rgba(255,122,60,0.1);border:1px solid rgba(255,122,60,0.25);color:var(--teal);}
+.stag.rose{background:rgba(255,160,100,0.1);border:1px solid rgba(255,160,100,0.25);color:#ffa064;}
 .stag:hover{transform:scale(1.05);}
 
 /* ── EDUCATION ── */
@@ -584,16 +584,16 @@ body::after{
   font-size:14px;flex-shrink:0;
   position:relative;z-index:1;
   animation:nodeGlow 3s ease-in-out infinite;
-  box-shadow:0 0 0 0 rgba(212,168,75,0.4);
+  box-shadow:0 0 0 0 rgba(255,77,18,0.4);
 }
 @keyframes nodeGlow{
-  0%,100%{box-shadow:0 0 0 0 rgba(212,168,75,0.3);}
-  50%{box-shadow:0 0 0 8px rgba(212,168,75,0);}
+  0%,100%{box-shadow:0 0 0 0 rgba(255,77,18,0.3);}
+  50%{box-shadow:0 0 0 8px rgba(255,77,18,0);}
 }
 .edu-item:last-child .edu-node{border-color:var(--teal);animation-name:nodeGlowTeal;}
 @keyframes nodeGlowTeal{
-  0%,100%{box-shadow:0 0 0 0 rgba(58,184,160,0.3);}
-  50%{box-shadow:0 0 0 8px rgba(58,184,160,0);}
+  0%,100%{box-shadow:0 0 0 0 rgba(255,122,60,0.3);}
+  50%{box-shadow:0 0 0 8px rgba(255,122,60,0);}
 }
 
 .edu-body{
@@ -602,7 +602,7 @@ body::after{
   border-radius:12px;padding:16px 18px;
   transition:all 0.3s;
 }
-.edu-body:hover{border-color:rgba(212,168,75,0.25);transform:translateX(4px);}
+.edu-body:hover{border-color:rgba(255,77,18,0.25);transform:translateX(4px);}
 
 .edu-degree{
   font-family:'Poppins',sans-serif;
@@ -613,8 +613,8 @@ body::after{
 .edu-year{
   display:inline-flex;align-items:center;gap:5px;
   font-size:10px;font-weight:600;color:var(--gold);
-  background:rgba(212,168,75,0.1);
-  border:1px solid rgba(212,168,75,0.2);
+  background:rgba(255,77,18,0.1);
+  border:1px solid rgba(255,77,18,0.2);
   padding:3px 10px;border-radius:50px;
   letter-spacing:0.07em;
 }
@@ -636,7 +636,7 @@ body::after{
 .lang-card.visible{animation-play-state:running;}
 .lang-card:nth-child(2){animation-delay:0.1s;}
 .lang-card:nth-child(3){animation-delay:0.2s;}
-.lang-card:hover{border-color:rgba(212,168,75,0.3);transform:translateY(-3px);}
+.lang-card:hover{border-color:rgba(255,77,18,0.3);transform:translateY(-3px);}
 .lang-card::before{
   content:'';position:absolute;
   bottom:0;left:0;right:0;height:2px;
@@ -660,14 +660,14 @@ body::after{
   content:'';position:absolute;
   top:-80px;right:-80px;
   width:300px;height:300px;border-radius:50%;
-  background:radial-gradient(circle,rgba(212,168,75,0.08) 0%,transparent 65%);
+  background:radial-gradient(circle,rgba(255,77,18,0.08) 0%,transparent 65%);
   animation:breathe 6s ease-in-out infinite;
 }
 .contact-section::after{
   content:'';position:absolute;
   bottom:-60px;left:-60px;
   width:220px;height:220px;border-radius:50%;
-  background:radial-gradient(circle,rgba(58,184,160,0.06) 0%,transparent 65%);
+  background:radial-gradient(circle,rgba(255,122,60,0.06) 0%,transparent 65%);
   animation:breathe 8s ease-in-out infinite reverse;
 }
 @keyframes breathe{
@@ -704,11 +704,11 @@ body::after{
 .contact-card::before{
   content:'';position:absolute;
   left:0;top:0;bottom:0;width:0;
-  background:linear-gradient(90deg,rgba(212,168,75,0.06),transparent);
+  background:linear-gradient(90deg,rgba(255,77,18,0.06),transparent);
   transition:width 0.4s;
 }
 .contact-card:hover::before{width:100%;}
-.contact-card:hover{border-color:rgba(212,168,75,0.3);transform:translateX(4px);}
+.contact-card:hover{border-color:rgba(255,77,18,0.3);transform:translateX(4px);}
 
 .cc-icon{
   width:42px;height:42px;border-radius:10px;
@@ -716,9 +716,9 @@ body::after{
   font-size:19px;flex-shrink:0;
   border:1px solid;
 }
-.cc-icon.gold{background:rgba(212,168,75,0.12);border-color:rgba(212,168,75,0.25);}
-.cc-icon.teal{background:rgba(58,184,160,0.12);border-color:rgba(58,184,160,0.25);}
-.cc-icon.rose{background:rgba(212,90,75,0.12);border-color:rgba(212,90,75,0.25);}
+.cc-icon.gold{background:rgba(255,77,18,0.12);border-color:rgba(255,77,18,0.25);}
+.cc-icon.teal{background:rgba(255,122,60,0.12);border-color:rgba(255,122,60,0.25);}
+.cc-icon.rose{background:rgba(255,160,100,0.12);border-color:rgba(255,160,100,0.25);}
 
 .cc-label{font-size:9px;color:var(--muted);letter-spacing:0.1em;font-weight:600;text-transform:uppercase;margin-bottom:1px;}
 .cc-val{font-size:13px;color:var(--text);font-weight:400;}
@@ -736,7 +736,7 @@ body::after{
   padding:8px 18px;
   display:flex;gap:18px;
   z-index:500;
-  box-shadow:0 8px 40px rgba(0,0,0,0.5),0 0 0 1px rgba(212,168,75,0.08);
+  box-shadow:0 8px 40px rgba(0,0,0,0.5),0 0 0 1px rgba(255,77,18,0.08);
   opacity:0;animation:riseIn 0.9s 1.1s ease forwards;
 }
 .nb{
@@ -749,7 +749,7 @@ body::after{
 }
 .nb .ic{font-size:18px;line-height:1;}
 .nb:hover,.nb.active{color:var(--gold);}
-.nb.active{background:rgba(212,168,75,0.08);}
+.nb.active{background:rgba(255,77,18,0.08);}
 
 /* ── DIVIDER ── */
 .divider{height:1px;background:var(--border);margin:0;}
@@ -765,49 +765,84 @@ body::after{
 ::-webkit-scrollbar-track{background:var(--bg);}
 ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
 
-/* ── PROJECTS: MUSIC PLAYER ── */
-.mp{--or:#ff4d12;color:#e8e9ec;overflow:hidden;
-  background:repeating-radial-gradient(circle at 70% 360px,#000 0 44px,#0d0e10 45px 78px,#000 79px 90px);}
-.mp .sec-eyebrow,.mp .sec-title em{color:var(--or);}
-.mp .sec-eyebrow::before{background:var(--or);}
-.mp button{font-family:inherit;cursor:pointer;color:inherit;}
-.mp-card,.mp-list{max-width:420px;margin:0 auto;background:linear-gradient(160deg,#30333b,#1d1f24);border-radius:34px;
-  box-shadow:0 24px 60px #000,inset 1px 1px 0 rgba(255,255,255,.08);}
-.mp-card{padding:20px 20px 24px;text-align:center;}
-.mp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px;}
-.mp-top h3{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.35;}
-.mp-top span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#80848e;}
-.mp .neo{width:44px;height:44px;flex-shrink:0;border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  color:#9a9ea8;background:linear-gradient(145deg,#33363e,#202228);box-shadow:5px 5px 12px #15161a,-4px -4px 10px #393d46;}
-.mp .neo:active{box-shadow:inset 3px 3px 8px #15161a,inset -3px -3px 8px #393d46;}
-.mp #mpLike.on{color:var(--or);}
-.mp-disc{width:220px;height:220px;margin:0 auto;border-radius:50%;padding:9px;touch-action:pan-y;cursor:pointer;
-  background:conic-gradient(var(--or) var(--p,60deg),#17181c 0);box-shadow:10px 10px 28px #121316,-8px -8px 22px #3a3e47;}
-.mp-disc img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top;border:6px solid #17181c;display:block;}
-.mp-lyrics{margin:22px 0 18px;text-transform:uppercase;letter-spacing:.14em;display:flex;flex-direction:column;gap:3px;}
-.mp-lyrics span{font-size:10px;color:#6b6f79;}
-.mp-lyrics b{font-size:13px;color:var(--or);text-shadow:0 0 14px rgba(255,77,18,.6);}
-.mp-bar{display:flex;align-items:center;gap:10px;font-size:10px;color:#80848e;}
-.mp-bar div{flex:1;height:5px;border-radius:5px;background:#141519;}
-.mp-bar i{display:block;height:100%;border-radius:5px;background:var(--or);box-shadow:0 0 10px var(--or);transition:width .35s;}
-.mp-ctrl{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:20px;}
-.mp-play{text-decoration:none;width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;
-  background:linear-gradient(145deg,#ff6a2b,#e23a05);box-shadow:0 0 28px rgba(255,77,18,.5),6px 6px 14px #15161a;}
-.mp-hint{margin-top:12px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#6b6f79;}
-.mp-desc{margin-top:16px;font-size:12px;line-height:1.75;color:#9a9ea8;}
-.mp-list{list-style:none;margin-top:22px;padding:16px 12px;}
-.trk{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 16px;border:1px solid transparent;border-radius:50px;transition:.25s;}
-.trk-pick{flex:1;background:none;border:none;text-align:left;padding:4px 0;}
-.trk-pick b{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;}
-.trk-pick span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#80848e;}
-.trk-go{text-decoration:none;width:34px;height:34px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#9a9ea8;
-  background:#24262c;box-shadow:3px 3px 8px #15161a,-2px -2px 6px #363a43;}
-.trk.on{background:#141519;border-color:rgba(255,77,18,.7);box-shadow:inset 3px 3px 10px #000;}
-.trk.on .trk-go{background:var(--or);color:#fff;box-shadow:0 0 16px rgba(255,77,18,.7);}
-.mp-modal{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:16px;}
-.mp-modal[hidden]{display:none;}
-.mp-modal img{max-width:100%;max-height:100%;border-radius:16px;}
-.mp-modal button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:none;background:#ff4d12;color:#fff;}
+/* ── PROJECTS ── */
+
+.projects-grid{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.project-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.project-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(255,77,18,.4);
+}
+
+.project-img{
+  width:100%;
+  height:auto;
+  display:block;
+}
+
+.project-content{
+  padding:20px;
+}
+
+.project-title{
+  font-size:20px;
+  font-weight:600;
+  margin-bottom:8px;
+}
+
+.project-desc{
+  color:var(--muted);
+  line-height:1.7;
+  margin-bottom:14px;
+}
+
+.project-tech{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:18px;
+}
+
+.project-tech span{
+  padding:5px 12px;
+  border-radius:30px;
+  font-size:11px;
+  background:rgba(255,77,18,.12);
+  border:1px solid rgba(255,77,18,.25);
+}
+
+.project-links{
+  display:flex;
+  gap:12px;
+}
+
+.project-links a{
+  text-decoration:none;
+  color:var(--text);
+  font-size:13px;
+  font-weight:600;
+  padding:10px 14px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  transition:.3s;
+}
+
+.project-links a:hover{
+  background:#ff4d12;
+  color:white;
+}
 
 /* ── PROFILE: PHOTO LEFT ── */
 .fb-banner-name{font-size:32px;}
@@ -822,7 +857,7 @@ body::after{
 .work-card{background:var(--card);border:1px solid var(--border);border-radius:22px;overflow:hidden;margin-bottom:22px;
   opacity:0;animation:riseIn .7s ease forwards;animation-play-state:paused;}
 .work-card.visible{animation-play-state:running;}
-.work-head{position:relative;overflow:hidden;padding:22px 20px;color:#fff;background:linear-gradient(135deg,#1877f2,#7c3aed);}
+.work-head{position:relative;overflow:hidden;padding:22px 20px;color:#fff;background:linear-gradient(135deg,#ff4d12,#7c3aed);}
 .work-card.free .work-head{background:linear-gradient(135deg,#f97316,#db2777);}
 .work-head>.bg-ic{position:absolute;right:-14px;bottom:-22px;font-size:112px;opacity:.16;transform:rotate(-12deg);}
 .work-when{display:inline-block;font-size:10px;font-weight:600;padding:4px 12px;border-radius:50px;background:rgba(255,255,255,.2);margin-bottom:10px;}
@@ -839,10 +874,53 @@ body::after{
 .class-row em{font-style:normal;font-weight:600;font-size:12px;flex:1;text-align:center;padding:6px 0;border-radius:10px;border:1px solid var(--border2);color:var(--text);}
 .perks{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:18px;}
 .perks li{display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--light);}
-.perks i{width:30px;height:30px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--gold2);background:rgba(24,119,242,.15);}
+.perks i{width:30px;height:30px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--gold2);background:rgba(255,77,18,.15);}
 .work-btn{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px;border-radius:50px;font-size:13px;font-weight:600;color:#fff;text-decoration:none;background:linear-gradient(135deg,#16a34a,#22c55e);}
 .work-card.free .work-btn{background:linear-gradient(135deg,#f97316,#db2777);margin-top:16px;}
 @media(min-width:700px){.tile-grid{grid-template-columns:repeat(4,1fr);}}
+
+/* ══ THEME: BLACK + SOFT CARDS + ORANGE ══ */
+:root{--bg:#000;--bg2:#1d1f24;--surface:#24262c;--card:#23252b;--border:#32353d;--border2:#3d414b;
+  --text:#e8e9ec;--muted:#9a9ea8;--light:#cfd1d7;
+  --face:linear-gradient(160deg,#30333b,#1d1f24);
+  --lift:0 18px 40px rgba(0,0,0,.85),inset 1px 1px 0 rgba(255,255,255,.08);
+  --soft:5px 5px 12px #101114,-4px -4px 10px #353942;
+  --dent:inset 3px 3px 9px #000,inset -2px -2px 6px #2b2e35;}
+body{background:repeating-radial-gradient(circle at 70% 320px,#000 0 44px,#0d0e10 45px 78px,#000 79px 90px) fixed #000;}
+.work-card,.project-card,.skill-card,.edu-body,.lang-card,.contact-card,.stat-cell,.hero-summary{
+  background:var(--face);border:1px solid transparent;border-radius:30px;box-shadow:var(--lift);}
+.work-card:hover,.project-card:hover,.skill-card:hover,.edu-body:hover,.lang-card:hover,.contact-card:hover{border-color:rgba(255,77,18,.55);}
+.stats-strip{gap:12px;padding:0 20px;background:none;border:none;}
+.stat-cell{border-radius:24px;}
+.stat-cell:hover{background:var(--face);}
+.hero-summary{padding:20px;}
+.hero-summary::before{display:none;}
+.divider{display:none;}
+.fb-banner-cover{background:var(--face);border-radius:0 0 34px 34px;box-shadow:var(--lift);}
+.img-ring{background:conic-gradient(#ff4d12 0 90deg,#17181c 0);box-shadow:var(--soft);}
+.img-ring-mask{background:#17181c;}
+.location-tag{background:#17181c;border-color:transparent;box-shadow:var(--dent);padding:5px 12px;}
+.btn,.work-btn,.work-card.free .work-btn{border-radius:50px;}
+.btn-gold,.work-btn,.work-card.free .work-btn,.hero-badge{color:#fff;background:linear-gradient(145deg,#ff6a2b,#e23a05);box-shadow:0 0 22px rgba(255,77,18,.45);}
+.btn-ghost{border:none;background:var(--face);box-shadow:var(--soft);}
+.work-head,.work-card.free .work-head{background:none;color:var(--text);padding-bottom:6px;}
+.work-head>.bg-ic{color:#ff4d12;}
+.work-when{background:#17181c;color:#ff7a3c;box-shadow:var(--dent);}
+.tile{background:#24262c;border-color:transparent;border-radius:22px;box-shadow:var(--soft);}
+.tile i,.perks i,.sc-icon,.cc-icon,.edu-node{border:none;border-radius:50%;background:#24262c;color:#ff4d12;box-shadow:var(--soft);}
+.class-row em{border:none;background:#17181c;box-shadow:var(--dent);border-radius:50px;}
+.stag,.project-tech span{background:#17181c!important;border:none!important;box-shadow:var(--dent);color:var(--light)!important;}
+.project-card{padding:12px;}
+.project-img{border-radius:22px;}
+.project-content{padding:18px 8px 8px;}
+.project-title,.sec-title,.contact-big{text-transform:uppercase;letter-spacing:.06em;}
+.project-title{font-size:16px;}
+.sec-title{font-size:24px;}
+.contact-big{font-size:26px;}
+.project-links a{border:none;border-radius:50px;padding:11px 22px;color:#fff;background:linear-gradient(145deg,#ff6a2b,#e23a05);box-shadow:0 0 18px rgba(255,77,18,.4);}
+.contact-section{background:none;border:none;}
+.bnav{background:rgba(35,37,43,.96);border-color:transparent;box-shadow:var(--lift);}
+.nb.active{background:#17181c;box-shadow:var(--dent);border-radius:50px;}
 </style>
 </head>
 <body>
@@ -922,10 +1000,10 @@ body::after{
     </div>
     <div class="work-body">
       <div class="tile-grid">
-        <div class="tile" style="--c:#3b82f6"><i class="fa-solid fa-calculator"></i><b>Maths</b><span>Understand it, no ratta</span></div>
-        <div class="tile" style="--c:#10b981"><i class="fa-solid fa-flask"></i><b>Science</b><span>Ask why until it clicks</span></div>
-        <div class="tile" style="--c:#f59e0b"><i class="fa-solid fa-code"></i><b>Coding</b><span>Build your own projects</span></div>
-        <div class="tile" style="--c:#a855f7"><i class="fa-solid fa-robot"></i><b>AI</b><span>Learn to use smart tools</span></div>
+        <div class="tile" style="--c:#ff4d12"><i class="fa-solid fa-calculator"></i><b>Maths</b><span>Understand it, no ratta</span></div>
+        <div class="tile" style="--c:#ff4d12"><i class="fa-solid fa-flask"></i><b>Science</b><span>Ask why until it clicks</span></div>
+        <div class="tile" style="--c:#ff4d12"><i class="fa-solid fa-code"></i><b>Coding</b><span>Build your own projects</span></div>
+        <div class="tile" style="--c:#ff4d12"><i class="fa-solid fa-robot"></i><b>AI</b><span>Learn to use smart tools</span></div>
       </div>
       <div class="class-row">Class <em>6th</em><em>7th</em><em>8th</em><em>9th</em><em>10th</em></div>
       <ul class="perks">
@@ -948,10 +1026,10 @@ body::after{
     </div>
     <div class="work-body">
       <div class="tile-grid">
-        <div class="tile" style="--c:#f97316"><i class="fa-solid fa-laptop-code"></i><b>Web &amp; Apps</b><span>Software and websites</span></div>
-        <div class="tile" style="--c:#ec4899"><i class="fa-solid fa-pen-nib"></i><b>Graphics</b><span>Design and creative work</span></div>
-        <div class="tile" style="--c:#06b6d4"><i class="fa-solid fa-camera-retro"></i><b>Photo Edit</b><span>Clean, sharp pictures</span></div>
-        <div class="tile" style="--c:#8b5cf6"><i class="fa-solid fa-clapperboard"></i><b>Audio &amp; Video</b><span>Editing that flows</span></div>
+        <div class="tile" style="--c:#ff4d12"><i class="fa-solid fa-laptop-code"></i><b>Web &amp; Apps</b><span>Software and websites</span></div>
+        <div class="tile" style="--c:#ff4d12"><i class="fa-solid fa-pen-nib"></i><b>Graphics</b><span>Design and creative work</span></div>
+        <div class="tile" style="--c:#ff4d12"><i class="fa-solid fa-camera-retro"></i><b>Photo Edit</b><span>Clean, sharp pictures</span></div>
+        <div class="tile" style="--c:#ff4d12"><i class="fa-solid fa-clapperboard"></i><b>Audio &amp; Video</b><span>Editing that flows</span></div>
       </div>
       <a class="work-btn" href="https://wa.me/919586439106?text=Hello%2C%20I%20have%20a%20project%20for%20you." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Start a Project</a>
     </div>
@@ -959,61 +1037,163 @@ body::after{
 </section>
 
 <!-- ── PROJECTS ── -->
-<section class="section mp" id="projects">
+<section class="section" id="projects">
   <div class="sec-eyebrow">Portfolio</div>
   <h2 class="sec-title">Featured <em>Projects</em></h2>
 
-  <div class="mp-card" id="mpCard">
-    <div class="mp-top">
-      <button type="button" class="neo" id="mpZoom" aria-label="See full poster"><i class="fa-solid fa-expand"></i></button>
-      <div><h3 id="mpTitle"></h3><span id="mpSub"></span></div>
-      <button type="button" class="neo" id="mpLike" aria-label="Like"><i class="fa-solid fa-heart"></i></button>
+  <div class="projects-grid">
+
+    <!-- Project 1 -->
+    <div class="project-card">
+      <img src="1.png" alt="Project Screenshot" class="project-img">
+
+      <div class="project-content">
+        <h3 class="project-title">Bill Generator App</h3>
+
+        <p class="project-desc">
+          A smart billing and invoicing solution for retailers and small businesses. Create professional invoices, manage customers and products, generate PDF bills, share invoices via WhatsApp, and track business transactions from a single dashboard.
+        </p>
+
+        <div class="project-tech">
+          <span>Html</span>
+          <span>Css</span>
+          <span>JavaScript</span>
+        </div>
+
+        <div class="project-links">
+          <a href="https://baijuraval.github.io/Billbook/" target="_blank">
+            <i class="fas fa-globe"></i> Live Demo
+          </a>
+        </div>
+      </div>
     </div>
-    <div class="mp-disc" id="mpDisc"><img id="mpImg" alt=""></div>
-    <div class="mp-lyrics" aria-hidden="true"><span id="mpL1"></span><b id="mpL2"></b><span id="mpL3"></span></div>
-    <div class="mp-bar"><small id="mpNow"></small><div><i id="mpFill"></i></div><small>06</small></div>
-    <div class="mp-ctrl">
-      <button type="button" class="neo" id="mpPrev" aria-label="Previous project"><i class="fa-solid fa-backward-step"></i></button>
-      <a class="mp-play" id="mpPlay" target="_blank" rel="noopener" aria-label="Open live demo"><i class="fa-solid fa-play"></i></a>
-      <button type="button" class="neo" id="mpNext" aria-label="Next project"><i class="fa-solid fa-forward-step"></i></button>
+    
+        <!-- Project 2 -->
+    <div class="project-card">
+      <img src="2.png" alt="Project Screenshot" class="project-img">
+
+      <div class="project-content">
+        <h3 class="project-title">Tuition Management App</h3>
+
+        <p class="project-desc"> 
+          An all-in-one tuition and coaching class management platform. Manage student records, attendance, fees, reports, and class operations with an easy-to-use dashboard designed for tutors and educational institutes.
+        </p>
+
+        <div class="project-tech">
+          <span>Html</span>
+          <span>Css</span>
+          <span>JavaScript</span>
+        </div>
+
+        <div class="project-links">
+          <a href="https://baijuraval.github.io/TutorManager/" target="_blank">
+            <i class="fas fa-globe"></i> Live Demo
+          </a>
+        </div>
+      </div>
     </div>
-    <div class="mp-hint">Tap play for live demo</div>
-    <p class="mp-desc" id="mpDesc"></p>
+    
+        <!-- Project 3 -->
+    <div class="project-card">
+      <img src="3.png" alt="Project Screenshot" class="project-img">
+
+      <div class="project-content">
+        <h3 class="project-title">Money Tracking App</h3>
+
+        <p class="project-desc">
+          A personal and business finance management application for tracking income, expenses, cash flow, transfers, and credit accounts. Gain better financial control with detailed reports, analytics, and transaction history.
+        </p>
+
+        <div class="project-tech">
+          <span>Html</span>
+          <span>Css</span>
+          <span>JavaScript</span>
+        </div>
+ 
+        <div class="project-links">
+          <a href="https://baijuraval.github.io/Moneylog/" target="_blank">
+            <i class="fas fa-globe"></i> Live Demo
+          </a>
+        </div>
+      </div>
+    </div>
+
+        <!-- Project 4 -->
+    <div class="project-card">
+      <img src="4.png" alt="Project Screenshot" class="project-img">
+
+      <div class="project-content">
+        <h3 class="project-title">Panditji Work Management App</h3>
+ 
+        <p class="project-desc">
+          A dedicated management system for priests and spiritual service providers. Organize puja bookings, yajman details, samagri lists, donations, visit records, and generate PDF reports for seamless daily operations.
+        </p>
+
+        <div class="project-tech">
+          <span>Html</span>
+          <span>Css</span>
+          <span>JavaScript</span>
+        </div>
+
+        <div class="project-links">
+          <a href="https://baijuraval.github.io/Vedpuja/" target="_blank">
+            <i class="fas fa-globe"></i> Live Demo
+          </a>
+        </div>
+      </div>
+    </div>
+    
+        <!-- Project 5 -->
+    <div class="project-card">
+      <img src="5.png" alt="Project Screenshot" class="project-img">
+
+      <div class="project-content">
+        <h3 class="project-title">Astrology App</h3>
+
+        <p class="project-desc">
+          A comprehensive Vedic astrology platform that generates detailed birth charts (Kundali), planetary positions, Dasha analysis, and astrological insights. Explore personality traits, career prospects, relationships, life events, and downloadable birth chart reports.
+        </p>
+
+        <div class="project-tech">
+          <span>Html</span>
+          <span>Css</span>
+          <span>JavaScript</span>
+        </div>
+
+        <div class="project-links">
+          <a href="https://baijuraval.github.io/Vedpuja/kundali.html" target="_blank">
+            <i class="fas fa-globe"></i> Live Demo
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Project 6 -->
+    <div class="project-card">
+      <img src="6.png" alt="Project Screenshot" class="project-img">
+
+      <div class="project-content">
+        <h3 class="project-title">Notes App</h3>
+
+        <p class="project-desc">
+          Noty is a clean and powerful note-taking app designed to help users capture ideas, organize notes by subjects and folders, search content quickly, and manage knowledge efficiently. It features starred notes, subject-wise organization, JSON backup & restore, offline storage, and customizable light, dark, and system themes—all within a simple, user-friendly interface.
+        </p>
+
+        <div class="project-tech">
+          <span>Html</span>
+          <span>Css</span>
+          <span>JavaScript</span>
+        </div>
+
+        <div class="project-links">
+          <a href="https://baijuraval.github.io/Noty/" target="_blank">
+            <i class="fas fa-globe"></i> Live Demo
+          </a>
+        </div>
+      </div>
+    </div>
+    
   </div>
-
-  <ul class="mp-list">
-    <li class="trk" data-img="1.png" data-link="https://baijuraval.github.io/Billbook/" data-feats="PDF bills|WhatsApp share|Customers and products">
-      <button type="button" class="trk-pick"><b>Bill Generator App</b><span>Billing and invoices</span></button>
-      <a class="trk-go" href="https://baijuraval.github.io/Billbook/" target="_blank" rel="noopener" aria-label="Open Bill Generator App"><i class="fa-solid fa-play"></i></a>
-      <p hidden>A smart billing and invoicing solution for retailers and small businesses. Create professional invoices, manage customers and products, generate PDF bills, share invoices via WhatsApp, and track business transactions from a single dashboard.</p>
-    </li>
-    <li class="trk" data-img="2.png" data-link="https://baijuraval.github.io/TutorManager/" data-feats="Attendance|Fee records|Reports">
-      <button type="button" class="trk-pick"><b>Tuition Management App</b><span>Classes, fees, attendance</span></button>
-      <a class="trk-go" href="https://baijuraval.github.io/TutorManager/" target="_blank" rel="noopener" aria-label="Open Tuition Management App"><i class="fa-solid fa-play"></i></a>
-      <p hidden>An all-in-one tuition and coaching class management platform. Manage student records, attendance, fees, reports, and class operations with an easy-to-use dashboard designed for tutors and educational institutes.</p>
-    </li>
-    <li class="trk" data-img="3.png" data-link="https://baijuraval.github.io/Moneylog/" data-feats="Cash flow|Credit accounts|Analytics">
-      <button type="button" class="trk-pick"><b>Money Tracking App</b><span>Income and expenses</span></button>
-      <a class="trk-go" href="https://baijuraval.github.io/Moneylog/" target="_blank" rel="noopener" aria-label="Open Money Tracking App"><i class="fa-solid fa-play"></i></a>
-      <p hidden>A personal and business finance management application for tracking income, expenses, cash flow, transfers, and credit accounts. Gain better financial control with detailed reports, analytics, and transaction history.</p>
-    </li>
-    <li class="trk" data-img="4.png" data-link="https://baijuraval.github.io/Vedpuja/" data-feats="Puja bookings|Samagri lists|PDF reports">
-      <button type="button" class="trk-pick"><b>Panditji Work Management App</b><span>Puja work manager</span></button>
-      <a class="trk-go" href="https://baijuraval.github.io/Vedpuja/" target="_blank" rel="noopener" aria-label="Open Panditji Work Management App"><i class="fa-solid fa-play"></i></a>
-      <p hidden>A dedicated management system for priests and spiritual service providers. Organize puja bookings, yajman details, samagri lists, donations, visit records, and generate PDF reports for seamless daily operations.</p>
-    </li>
-    <li class="trk" data-img="5.png" data-link="https://baijuraval.github.io/Vedpuja/kundali.html" data-feats="Kundali|Dasha analysis|Download report">
-      <button type="button" class="trk-pick"><b>Astrology App</b><span>Vedic birth charts</span></button>
-      <a class="trk-go" href="https://baijuraval.github.io/Vedpuja/kundali.html" target="_blank" rel="noopener" aria-label="Open Astrology App"><i class="fa-solid fa-play"></i></a>
-      <p hidden>A comprehensive Vedic astrology platform that generates detailed birth charts (Kundali), planetary positions, Dasha analysis, and astrological insights. Explore personality traits, career prospects, relationships, life events, and downloadable birth chart reports.</p>
-    </li>
-    <li class="trk" data-img="6.png" data-link="https://baijuraval.github.io/Noty/" data-feats="Subjects and folders|Backup and restore|Light and dark">
-      <button type="button" class="trk-pick"><b>Notes App</b><span>Notes, offline</span></button>
-      <a class="trk-go" href="https://baijuraval.github.io/Noty/" target="_blank" rel="noopener" aria-label="Open Notes App"><i class="fa-solid fa-play"></i></a>
-      <p hidden>Noty is a clean and powerful note-taking app designed to help users capture ideas, organize notes by subjects and folders, search content quickly, and manage knowledge efficiently. It features starred notes, subject-wise organization, JSON backup & restore, offline storage, and customizable light, dark, and system themes—all within a simple, user-friendly interface.</p>
-    </li>
-  </ul>
-
 </section>
 
 <div class="divider"></div>
@@ -1166,11 +1346,6 @@ body::after{
   </div>
 </section>
 
-<div class="mp-modal" id="mpModal" hidden>
-    <button type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-    <img id="mpFull" alt="">
-  </div>
-
 <!-- BOTTOM NAV -->
 <nav class="bnav">
   <a class="nb active" href="#home" onclick="nav(event,'home')"><span class="ic">⊙</span><span>Home</span></a>
@@ -1199,7 +1374,7 @@ function initDots() {
     r: Math.random() * 1.2 + 0.3,
     dx: (Math.random() - 0.5) * 0.3,
     dy: (Math.random() - 0.5) * 0.3,
-    color: Math.random() > 0.5 ? 'rgba(212,168,75,' : 'rgba(58,184,160,'
+    color: Math.random() > 0.5 ? 'rgba(255,77,18,' : 'rgba(255,122,60,'
   }));
 }
 initDots();
@@ -1223,7 +1398,7 @@ function drawCanvas() {
         ctx.beginPath();
         ctx.moveTo(dots[i].x, dots[i].y);
         ctx.lineTo(dots[j].x, dots[j].y);
-        ctx.strokeStyle = `rgba(212,168,75,${0.04 * (1 - dist/100)})`;
+        ctx.strokeStyle = `rgba(255,77,18,${0.04 * (1 - dist/100)})`;
         ctx.lineWidth = 0.5;
         ctx.stroke();
       }
@@ -1243,7 +1418,7 @@ for (let i = 0; i < 14; i++) {
     bottom:${Math.random()*60}%;
     --dur:${4 + Math.random()*5}s;
     --delay:${Math.random()*4}s;
-    background:${Math.random()>.5?'#d4a84b':'#3ab8a0'};
+    background:${Math.random()>.5?'#ff4d12':'#ff7a3c'};
     width:${2+Math.random()*3}px;
     height:${2+Math.random()*3}px;
   `;
@@ -1354,43 +1529,6 @@ if(themeBtn){
    themeBtn.innerHTML=light?'<i class="fas fa-moon"></i>':'<i class="fas fa-sun"></i>';
  });
 }
-</script>
-
-<script>
-// ── PROJECT PLAYER ──
-(()=>{
-  const $=id=>document.getElementById(id), trks=[...document.querySelectorAll('.trk')];
-  let i=0, f=0, liked=new Set(), x=null, swiped=false;
-  function lyrics(){
-    const a=trks[i].dataset.feats.split('|'), n=a.length;
-    $('mpL1').textContent=a[(f+n-1)%n]; $('mpL2').textContent=a[f%n]; $('mpL3').textContent=a[(f+1)%n];
-  }
-  function show(k){
-    i=(k+trks.length)%trks.length; f=0;
-    const t=trks[i], name=t.querySelector('b').textContent;
-    trks.forEach(e=>e.classList.toggle('on',e===t));
-    $('mpTitle').textContent=name; $('mpSub').textContent=t.querySelector('span').textContent;
-    $('mpImg').src=t.dataset.img; $('mpImg').alt=name; $('mpPlay').href=t.dataset.link;
-    $('mpDesc').textContent=t.querySelector('p').textContent;
-    $('mpNow').textContent='0'+(i+1);
-    $('mpFill').style.width=(i+1)/trks.length*100+'%';
-    $('mpDisc').style.setProperty('--p',(i+1)*360/trks.length+'deg');
-    $('mpLike').classList.toggle('on',liked.has(i));
-    lyrics();
-  }
-  const zoom=()=>{$('mpFull').src=$('mpImg').src; $('mpModal').hidden=false;};
-  trks.forEach((t,k)=>t.querySelector('.trk-pick').onclick=()=>{show(k); $('mpCard').scrollIntoView({behavior:'smooth',block:'start'});});
-  $('mpPrev').onclick=()=>show(i-1);
-  $('mpNext').onclick=()=>show(i+1);
-  $('mpLike').onclick=()=>{liked.has(i)?liked.delete(i):liked.add(i); $('mpLike').classList.toggle('on');};
-  $('mpZoom').onclick=zoom;
-  $('mpDisc').onclick=()=>{if(!swiped) zoom();};
-  $('mpDisc').addEventListener('touchstart',e=>{x=e.touches[0].clientX; swiped=false;},{passive:true});
-  $('mpDisc').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x; if(Math.abs(d)>40){swiped=true; show(i+(d<0?1:-1));}},{passive:true});
-  $('mpModal').onclick=()=>$('mpModal').hidden=true;
-  setInterval(()=>{f++; lyrics();},1800);
-  show(0);
-})();
 </script>
 
 </body>
