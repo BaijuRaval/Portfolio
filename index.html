@@ -1076,6 +1076,21 @@ body{background:var(--bg);}
 .reach-info{text-align:center;font-size:12px;color:var(--muted);line-height:1.9;}
 .reach-place{display:table;margin:14px auto 0;padding:9px 18px;border-radius:50px;background:var(--card);font-size:11.5px;}
 .reach-place i{color:#ff4d12;margin-right:5px;}
+
+/* ══ INTRO PITCH ══ */
+.pitch{text-align:center;margin-bottom:26px;opacity:0;animation:riseIn .8s .6s ease forwards;}
+.pitch h2{font-size:clamp(21px,6.2vw,30px);font-weight:800;line-height:1.6;margin-bottom:18px;}
+.pitch mark{display:inline-block;color:#fff;background:linear-gradient(145deg,#ff6a2b,#e23a05);padding:0 10px;border-radius:10px;transform:rotate(-3deg);line-height:1.45;}
+.pitch-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.pitch-chips span{display:flex;align-items:center;gap:6px;padding:8px 11px;border-radius:50px;background:var(--card);box-shadow:var(--lift);font-size:11.5px;font-weight:600;animation:bob 2.6s ease-in-out infinite;}
+.pitch-chips span:nth-child(2){animation-delay:.3s;}
+.pitch-chips span:nth-child(3){animation-delay:.6s;}
+.pitch-chips span:nth-child(4){animation-delay:.9s;}
+.pitch-chips i{color:#ff4d12;}
+@keyframes bob{50%{transform:translateY(-6px);}}
+.pitch p{font-size:12px;line-height:1.9;color:var(--muted);}
+.pitch p b{color:var(--text);}
+.hero-cta{justify-content:center;}
 </style>
 </head>
 <body>
@@ -1098,8 +1113,15 @@ body{background:var(--bg);}
 
   <div class="typing-wrap" id="typingEl"><span class="typing-cursor"></span></div>
 
-  <div class="hero-summary">
-    Experienced tutor &amp; self-taught developer from Veraval, Gujarat. I teach Maths, Science, Coding &amp; AI to students of Class 6th to 10th, and build educational apps that make learning interactive and fun.
+  <div class="pitch">
+    <h2>I make <mark>Maths</mark> less scary<br>and <mark>ideas</mark> into apps 🚀</h2>
+    <div class="pitch-chips">
+      <span><i class="fa-solid fa-calculator"></i>Maths</span>
+      <span><i class="fa-solid fa-flask"></i>Science</span>
+      <span><i class="fa-solid fa-code"></i>Coding</span>
+      <span><i class="fa-solid fa-robot"></i>AI</span>
+    </div>
+    <p>Tutor for <b>Class 6th to 10th</b> · Self-taught developer<br>Veraval, Gujarat</p>
   </div>
 
   <div class="hero-cta">
