@@ -765,84 +765,49 @@ body::after{
 ::-webkit-scrollbar-track{background:var(--bg);}
 ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
 
-/* ── PROJECTS ── */
-
-.projects-grid{
-  display:flex;
-  flex-direction:column;
-  gap:18px;
-}
-
-.project-card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:16px;
-  overflow:hidden;
-  transition:.3s;
-}
-
-.project-card:hover{
-  transform:translateY(-3px);
-  border-color:rgba(24,119,242,.4);
-}
-
-.project-img{
-  width:100%;
-  height:auto;
-  display:block;
-}
-
-.project-content{
-  padding:20px;
-}
-
-.project-title{
-  font-size:20px;
-  font-weight:600;
-  margin-bottom:8px;
-}
-
-.project-desc{
-  color:var(--muted);
-  line-height:1.7;
-  margin-bottom:14px;
-}
-
-.project-tech{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-bottom:18px;
-}
-
-.project-tech span{
-  padding:5px 12px;
-  border-radius:30px;
-  font-size:11px;
-  background:rgba(24,119,242,.12);
-  border:1px solid rgba(24,119,242,.25);
-}
-
-.project-links{
-  display:flex;
-  gap:12px;
-}
-
-.project-links a{
-  text-decoration:none;
-  color:var(--text);
-  font-size:13px;
-  font-weight:600;
-  padding:10px 14px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  transition:.3s;
-}
-
-.project-links a:hover{
-  background:#1877f2;
-  color:white;
-}
+/* ── PROJECTS: MUSIC PLAYER ── */
+.mp{--or:#ff4d12;color:#e8e9ec;overflow:hidden;
+  background:repeating-radial-gradient(circle at 70% 360px,#000 0 44px,#0d0e10 45px 78px,#000 79px 90px);}
+.mp .sec-eyebrow,.mp .sec-title em{color:var(--or);}
+.mp .sec-eyebrow::before{background:var(--or);}
+.mp button{font-family:inherit;cursor:pointer;color:inherit;}
+.mp-card,.mp-list{max-width:420px;margin:0 auto;background:linear-gradient(160deg,#30333b,#1d1f24);border-radius:34px;
+  box-shadow:0 24px 60px #000,inset 1px 1px 0 rgba(255,255,255,.08);}
+.mp-card{padding:20px 20px 24px;text-align:center;}
+.mp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px;}
+.mp-top h3{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.35;}
+.mp-top span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#80848e;}
+.mp .neo{width:44px;height:44px;flex-shrink:0;border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#9a9ea8;background:linear-gradient(145deg,#33363e,#202228);box-shadow:5px 5px 12px #15161a,-4px -4px 10px #393d46;}
+.mp .neo:active{box-shadow:inset 3px 3px 8px #15161a,inset -3px -3px 8px #393d46;}
+.mp #mpLike.on{color:var(--or);}
+.mp-disc{width:220px;height:220px;margin:0 auto;border-radius:50%;padding:9px;touch-action:pan-y;cursor:pointer;
+  background:conic-gradient(var(--or) var(--p,60deg),#17181c 0);box-shadow:10px 10px 28px #121316,-8px -8px 22px #3a3e47;}
+.mp-disc img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top;border:6px solid #17181c;display:block;}
+.mp-lyrics{margin:22px 0 18px;text-transform:uppercase;letter-spacing:.14em;display:flex;flex-direction:column;gap:3px;}
+.mp-lyrics span{font-size:10px;color:#6b6f79;}
+.mp-lyrics b{font-size:13px;color:var(--or);text-shadow:0 0 14px rgba(255,77,18,.6);}
+.mp-bar{display:flex;align-items:center;gap:10px;font-size:10px;color:#80848e;}
+.mp-bar div{flex:1;height:5px;border-radius:5px;background:#141519;}
+.mp-bar i{display:block;height:100%;border-radius:5px;background:var(--or);box-shadow:0 0 10px var(--or);transition:width .35s;}
+.mp-ctrl{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:20px;}
+.mp-play{text-decoration:none;width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;
+  background:linear-gradient(145deg,#ff6a2b,#e23a05);box-shadow:0 0 28px rgba(255,77,18,.5),6px 6px 14px #15161a;}
+.mp-hint{margin-top:12px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#6b6f79;}
+.mp-desc{margin-top:16px;font-size:12px;line-height:1.75;color:#9a9ea8;}
+.mp-list{list-style:none;margin-top:22px;padding:16px 12px;}
+.trk{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 16px;border:1px solid transparent;border-radius:50px;transition:.25s;}
+.trk-pick{flex:1;background:none;border:none;text-align:left;padding:4px 0;}
+.trk-pick b{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;}
+.trk-pick span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#80848e;}
+.trk-go{text-decoration:none;width:34px;height:34px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#9a9ea8;
+  background:#24262c;box-shadow:3px 3px 8px #15161a,-2px -2px 6px #363a43;}
+.trk.on{background:#141519;border-color:rgba(255,77,18,.7);box-shadow:inset 3px 3px 10px #000;}
+.trk.on .trk-go{background:var(--or);color:#fff;box-shadow:0 0 16px rgba(255,77,18,.7);}
+.mp-modal{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:16px;}
+.mp-modal[hidden]{display:none;}
+.mp-modal img{max-width:100%;max-height:100%;border-radius:16px;}
+.mp-modal button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:none;background:#ff4d12;color:#fff;}
 
 /* ── PROFILE: PHOTO LEFT ── */
 .fb-banner-name{font-size:32px;}
@@ -994,163 +959,61 @@ body::after{
 </section>
 
 <!-- ── PROJECTS ── -->
-<section class="section" id="projects">
+<section class="section mp" id="projects">
   <div class="sec-eyebrow">Portfolio</div>
   <h2 class="sec-title">Featured <em>Projects</em></h2>
 
-  <div class="projects-grid">
-
-    <!-- Project 1 -->
-    <div class="project-card">
-      <img src="1.png" alt="Project Screenshot" class="project-img">
-
-      <div class="project-content">
-        <h3 class="project-title">Bill Generator App</h3>
-
-        <p class="project-desc">
-          A smart billing and invoicing solution for retailers and small businesses. Create professional invoices, manage customers and products, generate PDF bills, share invoices via WhatsApp, and track business transactions from a single dashboard.
-        </p>
-
-        <div class="project-tech">
-          <span>Html</span>
-          <span>Css</span>
-          <span>JavaScript</span>
-        </div>
-
-        <div class="project-links">
-          <a href="https://baijuraval.github.io/Billbook/" target="_blank">
-            <i class="fas fa-globe"></i> Live Demo
-          </a>
-        </div>
-      </div>
+  <div class="mp-card" id="mpCard">
+    <div class="mp-top">
+      <button type="button" class="neo" id="mpZoom" aria-label="See full poster"><i class="fa-solid fa-expand"></i></button>
+      <div><h3 id="mpTitle"></h3><span id="mpSub"></span></div>
+      <button type="button" class="neo" id="mpLike" aria-label="Like"><i class="fa-solid fa-heart"></i></button>
     </div>
-    
-        <!-- Project 2 -->
-    <div class="project-card">
-      <img src="2.png" alt="Project Screenshot" class="project-img">
-
-      <div class="project-content">
-        <h3 class="project-title">Tuition Management App</h3>
-
-        <p class="project-desc"> 
-          An all-in-one tuition and coaching class management platform. Manage student records, attendance, fees, reports, and class operations with an easy-to-use dashboard designed for tutors and educational institutes.
-        </p>
-
-        <div class="project-tech">
-          <span>Html</span>
-          <span>Css</span>
-          <span>JavaScript</span>
-        </div>
-
-        <div class="project-links">
-          <a href="https://baijuraval.github.io/TutorManager/" target="_blank">
-            <i class="fas fa-globe"></i> Live Demo
-          </a>
-        </div>
-      </div>
+    <div class="mp-disc" id="mpDisc"><img id="mpImg" alt=""></div>
+    <div class="mp-lyrics" aria-hidden="true"><span id="mpL1"></span><b id="mpL2"></b><span id="mpL3"></span></div>
+    <div class="mp-bar"><small id="mpNow"></small><div><i id="mpFill"></i></div><small>06</small></div>
+    <div class="mp-ctrl">
+      <button type="button" class="neo" id="mpPrev" aria-label="Previous project"><i class="fa-solid fa-backward-step"></i></button>
+      <a class="mp-play" id="mpPlay" target="_blank" rel="noopener" aria-label="Open live demo"><i class="fa-solid fa-play"></i></a>
+      <button type="button" class="neo" id="mpNext" aria-label="Next project"><i class="fa-solid fa-forward-step"></i></button>
     </div>
-    
-        <!-- Project 3 -->
-    <div class="project-card">
-      <img src="3.png" alt="Project Screenshot" class="project-img">
-
-      <div class="project-content">
-        <h3 class="project-title">Money Tracking App</h3>
-
-        <p class="project-desc">
-          A personal and business finance management application for tracking income, expenses, cash flow, transfers, and credit accounts. Gain better financial control with detailed reports, analytics, and transaction history.
-        </p>
-
-        <div class="project-tech">
-          <span>Html</span>
-          <span>Css</span>
-          <span>JavaScript</span>
-        </div>
- 
-        <div class="project-links">
-          <a href="https://baijuraval.github.io/Moneylog/" target="_blank">
-            <i class="fas fa-globe"></i> Live Demo
-          </a>
-        </div>
-      </div>
-    </div>
-
-        <!-- Project 4 -->
-    <div class="project-card">
-      <img src="4.png" alt="Project Screenshot" class="project-img">
-
-      <div class="project-content">
-        <h3 class="project-title">Panditji Work Management App</h3>
- 
-        <p class="project-desc">
-          A dedicated management system for priests and spiritual service providers. Organize puja bookings, yajman details, samagri lists, donations, visit records, and generate PDF reports for seamless daily operations.
-        </p>
-
-        <div class="project-tech">
-          <span>Html</span>
-          <span>Css</span>
-          <span>JavaScript</span>
-        </div>
-
-        <div class="project-links">
-          <a href="https://baijuraval.github.io/Vedpuja/" target="_blank">
-            <i class="fas fa-globe"></i> Live Demo
-          </a>
-        </div>
-      </div>
-    </div>
-    
-        <!-- Project 5 -->
-    <div class="project-card">
-      <img src="5.png" alt="Project Screenshot" class="project-img">
-
-      <div class="project-content">
-        <h3 class="project-title">Astrology App</h3>
-
-        <p class="project-desc">
-          A comprehensive Vedic astrology platform that generates detailed birth charts (Kundali), planetary positions, Dasha analysis, and astrological insights. Explore personality traits, career prospects, relationships, life events, and downloadable birth chart reports.
-        </p>
-
-        <div class="project-tech">
-          <span>Html</span>
-          <span>Css</span>
-          <span>JavaScript</span>
-        </div>
-
-        <div class="project-links">
-          <a href="https://baijuraval.github.io/Vedpuja/kundali.html" target="_blank">
-            <i class="fas fa-globe"></i> Live Demo
-          </a>
-        </div>
-      </div>
-    </div>
-    
-    <!-- Project 6 -->
-    <div class="project-card">
-      <img src="6.png" alt="Project Screenshot" class="project-img">
-
-      <div class="project-content">
-        <h3 class="project-title">Notes App</h3>
-
-        <p class="project-desc">
-          Noty is a clean and powerful note-taking app designed to help users capture ideas, organize notes by subjects and folders, search content quickly, and manage knowledge efficiently. It features starred notes, subject-wise organization, JSON backup & restore, offline storage, and customizable light, dark, and system themes—all within a simple, user-friendly interface.
-        </p>
-
-        <div class="project-tech">
-          <span>Html</span>
-          <span>Css</span>
-          <span>JavaScript</span>
-        </div>
-
-        <div class="project-links">
-          <a href="https://baijuraval.github.io/Noty/" target="_blank">
-            <i class="fas fa-globe"></i> Live Demo
-          </a>
-        </div>
-      </div>
-    </div>
-    
+    <div class="mp-hint">Tap play for live demo</div>
+    <p class="mp-desc" id="mpDesc"></p>
   </div>
+
+  <ul class="mp-list">
+    <li class="trk" data-img="1.png" data-link="https://baijuraval.github.io/Billbook/" data-feats="PDF bills|WhatsApp share|Customers and products">
+      <button type="button" class="trk-pick"><b>Bill Generator App</b><span>Billing and invoices</span></button>
+      <a class="trk-go" href="https://baijuraval.github.io/Billbook/" target="_blank" rel="noopener" aria-label="Open Bill Generator App"><i class="fa-solid fa-play"></i></a>
+      <p hidden>A smart billing and invoicing solution for retailers and small businesses. Create professional invoices, manage customers and products, generate PDF bills, share invoices via WhatsApp, and track business transactions from a single dashboard.</p>
+    </li>
+    <li class="trk" data-img="2.png" data-link="https://baijuraval.github.io/TutorManager/" data-feats="Attendance|Fee records|Reports">
+      <button type="button" class="trk-pick"><b>Tuition Management App</b><span>Classes, fees, attendance</span></button>
+      <a class="trk-go" href="https://baijuraval.github.io/TutorManager/" target="_blank" rel="noopener" aria-label="Open Tuition Management App"><i class="fa-solid fa-play"></i></a>
+      <p hidden>An all-in-one tuition and coaching class management platform. Manage student records, attendance, fees, reports, and class operations with an easy-to-use dashboard designed for tutors and educational institutes.</p>
+    </li>
+    <li class="trk" data-img="3.png" data-link="https://baijuraval.github.io/Moneylog/" data-feats="Cash flow|Credit accounts|Analytics">
+      <button type="button" class="trk-pick"><b>Money Tracking App</b><span>Income and expenses</span></button>
+      <a class="trk-go" href="https://baijuraval.github.io/Moneylog/" target="_blank" rel="noopener" aria-label="Open Money Tracking App"><i class="fa-solid fa-play"></i></a>
+      <p hidden>A personal and business finance management application for tracking income, expenses, cash flow, transfers, and credit accounts. Gain better financial control with detailed reports, analytics, and transaction history.</p>
+    </li>
+    <li class="trk" data-img="4.png" data-link="https://baijuraval.github.io/Vedpuja/" data-feats="Puja bookings|Samagri lists|PDF reports">
+      <button type="button" class="trk-pick"><b>Panditji Work Management App</b><span>Puja work manager</span></button>
+      <a class="trk-go" href="https://baijuraval.github.io/Vedpuja/" target="_blank" rel="noopener" aria-label="Open Panditji Work Management App"><i class="fa-solid fa-play"></i></a>
+      <p hidden>A dedicated management system for priests and spiritual service providers. Organize puja bookings, yajman details, samagri lists, donations, visit records, and generate PDF reports for seamless daily operations.</p>
+    </li>
+    <li class="trk" data-img="5.png" data-link="https://baijuraval.github.io/Vedpuja/kundali.html" data-feats="Kundali|Dasha analysis|Download report">
+      <button type="button" class="trk-pick"><b>Astrology App</b><span>Vedic birth charts</span></button>
+      <a class="trk-go" href="https://baijuraval.github.io/Vedpuja/kundali.html" target="_blank" rel="noopener" aria-label="Open Astrology App"><i class="fa-solid fa-play"></i></a>
+      <p hidden>A comprehensive Vedic astrology platform that generates detailed birth charts (Kundali), planetary positions, Dasha analysis, and astrological insights. Explore personality traits, career prospects, relationships, life events, and downloadable birth chart reports.</p>
+    </li>
+    <li class="trk" data-img="6.png" data-link="https://baijuraval.github.io/Noty/" data-feats="Subjects and folders|Backup and restore|Light and dark">
+      <button type="button" class="trk-pick"><b>Notes App</b><span>Notes, offline</span></button>
+      <a class="trk-go" href="https://baijuraval.github.io/Noty/" target="_blank" rel="noopener" aria-label="Open Notes App"><i class="fa-solid fa-play"></i></a>
+      <p hidden>Noty is a clean and powerful note-taking app designed to help users capture ideas, organize notes by subjects and folders, search content quickly, and manage knowledge efficiently. It features starred notes, subject-wise organization, JSON backup & restore, offline storage, and customizable light, dark, and system themes—all within a simple, user-friendly interface.</p>
+    </li>
+  </ul>
+
 </section>
 
 <div class="divider"></div>
@@ -1302,6 +1165,11 @@ body::after{
     </div>
   </div>
 </section>
+
+<div class="mp-modal" id="mpModal" hidden>
+    <button type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <img id="mpFull" alt="">
+  </div>
 
 <!-- BOTTOM NAV -->
 <nav class="bnav">
@@ -1486,6 +1354,43 @@ if(themeBtn){
    themeBtn.innerHTML=light?'<i class="fas fa-moon"></i>':'<i class="fas fa-sun"></i>';
  });
 }
+</script>
+
+<script>
+// ── PROJECT PLAYER ──
+(()=>{
+  const $=id=>document.getElementById(id), trks=[...document.querySelectorAll('.trk')];
+  let i=0, f=0, liked=new Set(), x=null, swiped=false;
+  function lyrics(){
+    const a=trks[i].dataset.feats.split('|'), n=a.length;
+    $('mpL1').textContent=a[(f+n-1)%n]; $('mpL2').textContent=a[f%n]; $('mpL3').textContent=a[(f+1)%n];
+  }
+  function show(k){
+    i=(k+trks.length)%trks.length; f=0;
+    const t=trks[i], name=t.querySelector('b').textContent;
+    trks.forEach(e=>e.classList.toggle('on',e===t));
+    $('mpTitle').textContent=name; $('mpSub').textContent=t.querySelector('span').textContent;
+    $('mpImg').src=t.dataset.img; $('mpImg').alt=name; $('mpPlay').href=t.dataset.link;
+    $('mpDesc').textContent=t.querySelector('p').textContent;
+    $('mpNow').textContent='0'+(i+1);
+    $('mpFill').style.width=(i+1)/trks.length*100+'%';
+    $('mpDisc').style.setProperty('--p',(i+1)*360/trks.length+'deg');
+    $('mpLike').classList.toggle('on',liked.has(i));
+    lyrics();
+  }
+  const zoom=()=>{$('mpFull').src=$('mpImg').src; $('mpModal').hidden=false;};
+  trks.forEach((t,k)=>t.querySelector('.trk-pick').onclick=()=>{show(k); $('mpCard').scrollIntoView({behavior:'smooth',block:'start'});});
+  $('mpPrev').onclick=()=>show(i-1);
+  $('mpNext').onclick=()=>show(i+1);
+  $('mpLike').onclick=()=>{liked.has(i)?liked.delete(i):liked.add(i); $('mpLike').classList.toggle('on');};
+  $('mpZoom').onclick=zoom;
+  $('mpDisc').onclick=()=>{if(!swiped) zoom();};
+  $('mpDisc').addEventListener('touchstart',e=>{x=e.touches[0].clientX; swiped=false;},{passive:true});
+  $('mpDisc').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x; if(Math.abs(d)>40){swiped=true; show(i+(d<0?1:-1));}},{passive:true});
+  $('mpModal').onclick=()=>$('mpModal').hidden=true;
+  setInterval(()=>{f++; lyrics();},1800);
+  show(0);
+})();
 </script>
 
 </body>
