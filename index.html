@@ -1054,6 +1054,28 @@ body{background:var(--bg);}
 .lv:not(.boss)::after{content:'';position:absolute;bottom:0;left:58%;height:34px;border-left:4px dotted #ff4d12;}
 .lv.right::after{left:42%;}
 .lv:not(.boss) .lv-card{position:relative;z-index:1;}
+
+/* ══ CONTACT: CHAT ══ */
+.contact-section{padding-top:32px;padding-bottom:120px;}
+.contact-big{margin-bottom:24px;}
+.chat{max-width:420px;margin:0 auto;padding:16px;border-radius:32px;background:var(--face);box-shadow:var(--lift);display:flex;flex-direction:column;align-items:flex-start;gap:10px;}
+.chat-head{align-self:stretch;display:flex;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--border);}
+.chat-head img{width:48px;height:48px;border-radius:50%;object-fit:contain;background:#000;padding:4px;border:2px solid #ff4d12;}
+.chat-head b{display:block;font-size:14px;}
+.chat-head span{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);}
+.chat-head span i{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;}
+.bubble{max-width:85%;padding:11px 16px;border-radius:20px 20px 20px 6px;background:#17181d;font-size:12.5px;}
+.replies{align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;gap:9px;margin-top:6px;}
+.replies a{display:flex;align-items:center;gap:9px;padding:11px 18px;border-radius:20px 20px 6px 20px;font-size:12.5px;font-weight:600;text-decoration:none;color:#fff;
+  background:linear-gradient(145deg,#ff6a2b,#e23a05);transition:transform .2s;}
+.replies a:hover,.replies a:active{transform:translateX(-6px);}
+.reach{display:flex;justify-content:center;gap:30px;margin:30px 0 20px;}
+.reach a{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:11px;text-decoration:none;color:var(--text);}
+.reach i{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px;color:#ff4d12;background:var(--card);
+  box-shadow:0 0 0 2px #ff4d12,0 0 18px rgba(255,77,18,.4);}
+.reach-info{text-align:center;font-size:12px;color:var(--muted);line-height:1.9;}
+.reach-place{display:table;margin:14px auto 0;padding:9px 18px;border-radius:50px;background:var(--card);font-size:11.5px;}
+.reach-place i{color:#ff4d12;margin-right:5px;}
 </style>
 </head>
 <body>
@@ -1362,42 +1384,31 @@ body{background:var(--bg);}
 
 <!-- CONTACT -->
 <section class="contact-section" id="contact">
-  <div class="sec-eyebrow" style="color:var(--gold)">Contact</div>
-  <h2 class="contact-big">Let's <em>Connect</em><br>&amp; Collaborate</h2>
-  <p class="contact-sub">Open for tutoring enquiries, freelance app projects, or any educational tech collaboration.</p>
+  <div class="sec-eyebrow">Contact</div>
+  <h2 class="contact-big">Let's <em>Connect</em></h2>
 
-  <div class="contact-cards">
-    <a href="mailto:baijuraval2012@gmail.com" class="contact-card">
-      <div class="cc-icon gold"><i class="fa-solid fa-envelope"></i></div>
-      <div>
-        <div class="cc-label">Email</div>
-        <div class="cc-val">baijuraval2012@gmail.com</div>
-      </div>
-      <div class="cc-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-    </a>
-    <a href="tel:9586439106" class="contact-card">
-      <div class="cc-icon teal"><i class="fa-solid fa-phone"></i></div>
-      <div>
-        <div class="cc-label">Phone</div>
-        <div class="cc-val">+91 9586 439 106</div>
-      </div>
-      <div class="cc-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-    </a>
-    <div class="contact-card">
-      <div class="cc-icon rose"><i class="fa-solid fa-location-dot"></i></div>
-      <div>
-        <div class="cc-label">Location</div>
-        <div class="cc-val">Veraval, Gujarat, India</div>
-      </div>
+  <div class="chat">
+    <div class="chat-head">
+      <img src="leorus-tech.webp" alt="" loading="lazy">
+      <div><b>Baiju Raval</b><span><i></i> Open for new work</span></div>
     </div>
-    <div class="contact-card">
-      <div class="cc-icon teal"><i class="fa-solid fa-globe"></i></div>
-      <div>
-        <div class="cc-label">Nationality</div>
-        <div class="cc-val">Indian 🇮🇳</div>
-      </div>
+    <div class="bubble">Hey there! 👋</div>
+    <div class="bubble">Need a tutor, an app or some creative work? Pick one 👇</div>
+    <div class="replies">
+      <a href="https://wa.me/919586439106?text=Hello%20Baiju%2C%20I%20want%20to%20ask%20about%20tuition%20classes." target="_blank" rel="noopener"><i class="fa-solid fa-graduation-cap"></i>I need tuition</a>
+      <a href="https://wa.me/919586439106?text=Hello%20Baiju%2C%20I%20want%20an%20app%20or%20website." target="_blank" rel="noopener"><i class="fa-solid fa-laptop-code"></i>I need an app or website</a>
+      <a href="https://wa.me/919586439106?text=Hello%20Baiju%2C%20I%20need%20photo%20/%20video%20editing%20work." target="_blank" rel="noopener"><i class="fa-solid fa-clapperboard"></i>I need editing work</a>
     </div>
   </div>
+
+  <div class="reach">
+    <a href="https://wa.me/919586439106?text=Hello%20Baiju" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>WhatsApp</a>
+    <a href="tel:9586439106"><i class="fa-solid fa-phone"></i>Call</a>
+    <a href="mailto:baijuraval2012@gmail.com"><i class="fa-solid fa-envelope"></i>Email</a>
+  </div>
+
+  <p class="reach-info">+91 9586 439 106<br>baijuraval2012@gmail.com</p>
+  <div class="reach-place"><i class="fa-solid fa-location-dot"></i> Veraval, Gujarat, India 🇮🇳</div>
 </section>
 
 <!-- BOTTOM NAV -->
