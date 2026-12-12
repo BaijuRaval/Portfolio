@@ -1091,6 +1091,24 @@ body{background:var(--bg);}
 .pitch p{font-size:12px;line-height:1.9;color:var(--muted);}
 .pitch p b{color:var(--text);}
 .hero-cta{justify-content:center;}
+
+/* ══ REVIEWS ══ */
+#reviews{overflow:hidden;}
+.rv-badge{display:flex;align-items:center;gap:14px;width:max-content;max-width:100%;margin:0 auto 22px;padding:12px 22px;border-radius:50px;background:var(--card);box-shadow:var(--lift);}
+.rv-badge>i{font-size:26px;color:#e10600;}
+.rv-badge span{display:block;color:#ffc933;letter-spacing:3px;font-size:14px;}
+.rv-badge b{font-size:12px;font-weight:600;}
+.rv-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:6px 20px 26px;}
+.rv-track::-webkit-scrollbar{display:none;}
+.rv{position:relative;flex:0 0 min(80vw,320px);scroll-snap-align:center;padding:20px 18px;border-radius:30px;background:var(--face);box-shadow:var(--lift);}
+.rv-q{position:absolute;top:18px;right:20px;font-size:26px;color:rgba(225,6,0,.35);}
+.rv-who{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.rv-who>b{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;background:linear-gradient(145deg,#ff2d2d,#a80000);}
+.rv-who h3{font-size:13.5px;font-weight:600;}
+.rv-who span{font-size:10px;color:var(--muted);}
+.rv-stars{color:#ffc933;letter-spacing:3px;font-size:14px;margin-bottom:10px;}
+.rv p{font-size:12.5px;line-height:1.75;color:var(--light);}
+.rv-btn{display:flex;align-items:center;justify-content:center;gap:10px;max-width:340px;margin:0 auto;padding:13px;border-radius:50px;font-size:13px;font-weight:600;text-decoration:none;color:#fff;background:linear-gradient(145deg,#ff2d2d,#a80000);box-shadow:0 0 22px rgba(225,6,0,.4);}
 </style>
 </head>
 <body>
@@ -1403,6 +1421,67 @@ body{background:var(--bg);}
     </div>
   </div>
 </div>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews">
+  <div class="sec-eyebrow">Reviews</div>
+  <h2 class="sec-title"><strong>Loved</strong> by <em>Students</em></h2>
+
+  <div class="rv-badge"><i class="fa-brands fa-google"></i><div><span>★★★★★</span><b>35+ reviews on Google</b></div></div>
+
+  <div class="rv-track">
+    <article class="rv">
+      <i class="rv-q fa-solid fa-quote-right"></i>
+      <div class="rv-who"><b>V</b><div><h3>Vaishali Kanabar</h3><span>Parent · Google review</span></div></div>
+      <div class="rv-stars">★★★★★</div>
+      <p>My son is in 4th class and attends Maths and Science classes with Sir. He teaches very well and explains every concept clearly from the basics. The best part is that he uses very simple and easy language, so children can understand without any difficulty. I am really happy with his teaching method. Highly recommended!</p>
+    </article>
+    <article class="rv">
+      <i class="rv-q fa-solid fa-quote-right"></i>
+      <div class="rv-who"><b>J</b><div><h3>Jigar Shah</h3><span>Parent · Google review</span></div></div>
+      <div class="rv-stars">★★★★★</div>
+      <p>Parents should definitely reach out for effective result. Personal attention given to each students with friendly atmosphere..</p>
+    </article>
+    <article class="rv">
+      <i class="rv-q fa-solid fa-quote-right"></i>
+      <div class="rv-who"><b>A</b><div><h3>adityakingfisher</h3><span>Student · Google review</span></div></div>
+      <div class="rv-stars">★★★★★</div>
+      <p>Best tutorial class.... My personal experience.... LEORUS IS THE BEST</p>
+    </article>
+    <article class="rv">
+      <i class="rv-q fa-solid fa-quote-right"></i>
+      <div class="rv-who"><b>P</b><div><h3>Priyanka Mehta</h3><span>Student · Google review</span></div></div>
+      <div class="rv-stars">★★★★★</div>
+      <p>Easy to learn and fun with leorus tutorial....</p>
+    </article>
+    <article class="rv">
+      <i class="rv-q fa-solid fa-quote-right"></i>
+      <div class="rv-who"><b>J</b><div><h3>Jatan Sanghani</h3><span>Student · Google review</span></div></div>
+      <div class="rv-stars">★★★★★</div>
+      <p>Superb ! Class 😍😍😍</p>
+    </article>
+    <article class="rv">
+      <i class="rv-q fa-solid fa-quote-right"></i>
+      <div class="rv-who"><b>M</b><div><h3>mayur gondaliya</h3><span>Student · Google review</span></div></div>
+      <div class="rv-stars">★★★★★</div>
+      <p>5 star ⭐⭐ best class</p>
+    </article>
+    <article class="rv">
+      <i class="rv-q fa-solid fa-quote-right"></i>
+      <div class="rv-who"><b>H</b><div><h3>Hardik Pala</h3><span>Student · Google review</span></div></div>
+      <div class="rv-stars">★★★★★</div>
+      <p>Outstanding 😍</p>
+    </article>
+    <article class="rv">
+      <i class="rv-q fa-solid fa-quote-right"></i>
+      <div class="rv-who"><b>M</b><div><h3>mahesh Bharavala</h3><span>Student · Google review</span></div></div>
+      <div class="rv-stars">★★★★★</div>
+      <p>Awesome</p>
+    </article>
+  </div>
+
+  <a class="rv-btn" href="https://www.google.com/search?q=leorus+class&oq=le&sourceid=chrome-mobile&ie=UTF-8#ebo=0&mpd=~9933805403041862882/customers/reviews" target="_blank" rel="noopener"><i class="fa-brands fa-google"></i> See all reviews on Google</a>
+</section>
 
 <!-- CONTACT -->
 <section class="contact-section" id="contact">
