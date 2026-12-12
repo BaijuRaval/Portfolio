@@ -1109,9 +1109,45 @@ body{background:var(--bg);}
 .rv-stars{color:#ff5c7a;letter-spacing:3px;font-size:14px;margin-bottom:10px;}
 .rv p{font-size:12.5px;line-height:1.75;color:var(--light);}
 .rv-btn{display:flex;align-items:center;justify-content:center;gap:10px;max-width:340px;margin:0 auto;padding:13px;border-radius:50px;font-size:13px;font-weight:600;text-decoration:none;color:#fff;background:linear-gradient(145deg,#ff3b5c,#9b0a28);box-shadow:0 0 22px rgba(220,20,60,.4);}
+
+/* ══ INTRO SEQUENCE ══ */
+#intro{display:none;}
+html.introing{overflow:hidden;}
+html.introing #intro,#intro.hold{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#08090b;transition:opacity .5s;}
+html.introing body>*:not(#intro):not(script){opacity:0!important;}
+body>*{transition:opacity .6s;}
+.in-core{position:relative;width:min(56vw,230px);aspect-ratio:1;opacity:0;transform:scale(.8);animation:inPop .7s .1s ease forwards;}
+@keyframes inPop{to{opacity:1;transform:scale(1);}}
+.in-core.slide{transition:transform .9s cubic-bezier(.65,0,.25,1),opacity .5s;}
+.in-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);}
+.in-ring circle{fill:none;stroke-width:5;}
+.in-track{stroke:#25272e;}
+.in-fill{stroke:#dc143c;stroke-linecap:round;stroke-dasharray:590.6;stroke-dashoffset:590.6;filter:drop-shadow(0 0 8px rgba(220,20,60,.8));}
+.in-core img{position:absolute;inset:7%;width:86%;height:86%;border-radius:50%;object-fit:cover;object-position:50% 12%;display:block;}
+.in-text{text-align:center;opacity:0;animation:inPop .6s .35s ease forwards;transition:opacity .4s;}
+.in-text h2{font-size:30px;font-weight:700;}
+.in-text em{font-style:normal;color:#dc143c;}
+.in-text span{display:block;margin-top:6px;font-size:12px;letter-spacing:.2em;color:#9a9ea8;}
+body.revealed .hero>*:not(.rings):not(.particles){animation:inUp .8s ease both!important;}
+body.revealed .hero>.dome-name{animation-delay:.15s!important;}
+body.revealed .hero>.dome-pill{animation-delay:.3s!important;}
+body.revealed .hero>.typing-wrap{animation-delay:.45s!important;}
+body.revealed .hero>.pitch{animation-delay:.6s!important;}
+body.revealed .hero>.hero-cta{animation-delay:.8s!important;}
+@keyframes inUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+@media(prefers-reduced-motion:reduce){html.introing #intro{display:none;}html.introing body>*{opacity:1!important;}}
 </style>
+<script>document.documentElement.classList.add("introing");</script>
 </head>
 <body>
+<!-- INTRO -->
+<div id="intro" aria-hidden="true">
+  <div class="in-core" id="inCore">
+    <svg class="in-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" class="in-track"/><circle cx="100" cy="100" r="94" class="in-fill" id="inFill"/></svg>
+    <img id="inPhoto" alt="">
+  </div>
+  <div class="in-text" id="inText"><h2>Baiju <em>Raval</em></h2><span id="inPct">0%</span></div>
+</div>
 <canvas id="bgCanvas"></canvas>
 <div class="scroll-prog" id="scrollProg"></div>
 
@@ -1742,6 +1778,51 @@ if(themeBtn){
   },{threshold:.45});
   seen.observe(track);
   mark();
+})();
+</script>
+
+<script>
+// ── INTRO SEQUENCE ──
+(()=>{
+  const root=document.documentElement;
+  if(!root.classList.contains('introing')) return;
+  const intro=document.getElementById('intro'), core=document.getElementById('inCore'), fill=document.getElementById('inFill'),
+        pct=document.getElementById('inPct'), text=document.getElementById('inText');
+  intro.classList.add('hold');
+  document.getElementById('inPhoto').src=document.querySelector('.dome-photo').src;
+  window.scrollTo(0,0);
+  let ended=false;
+  function finish(){
+    if(ended) return; ended=true;
+    root.classList.remove('introing');
+    document.body.classList.add('revealed');
+    intro.style.display='none';
+    setTimeout(()=>document.body.classList.remove('revealed'),2500);
+  }
+  function slideUp(){
+    text.style.animation='none'; text.style.opacity=0;
+    const dome=document.querySelector('.dome').getBoundingClientRect(), c=core.getBoundingClientRect();
+    const dy=(dome.top+dome.height*.42)-(c.top+c.height/2);
+    core.style.animation='none'; core.style.opacity=1;
+    core.classList.add('slide');
+    requestAnimationFrame(()=>{core.style.transform='translateY('+dy+'px) scale(1.05)';});
+    setTimeout(()=>{ // page fades in while the circle fades away
+      root.classList.remove('introing'); document.body.classList.add('revealed'); root.style.overflow='hidden';
+      intro.style.pointerEvents='none'; intro.style.background='transparent';
+      intro.style.display='flex'; core.style.opacity=0;
+      setTimeout(()=>{intro.style.display='none'; root.style.overflow=''; ended=true;},600);
+      setTimeout(()=>document.body.classList.remove('revealed'),2500);
+    },950);
+  }
+  const DUR=2200, t0=performance.now()+700;
+  (function tick(now){
+    if(ended) return;
+    const p=Math.min(Math.max((now-t0)/DUR,0),1);
+    fill.style.strokeDashoffset=590.6*(1-p);
+    pct.textContent=Math.round(p*100)+'%';
+    if(p<1) requestAnimationFrame(tick); else setTimeout(slideUp,250);
+  })(performance.now());
+  intro.addEventListener('click',()=>{if(!ended){ended=true;finish();}});
 })();
 </script>
 
