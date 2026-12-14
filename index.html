@@ -1140,6 +1140,9 @@ body.revealed .hero>.pitch{animation-delay:.55s!important;}
 body.revealed .hero>.hero-cta{animation-delay:.75s!important;}
 @keyframes inUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
 @media(prefers-reduced-motion:reduce){html.introing #intro{display:none;}html.introing body>*{opacity:1!important;}}
+
+.pj-tag{position:absolute;top:10px;left:10px;font-size:10px;font-weight:700;letter-spacing:.14em;padding:5px 12px;border-radius:50px;color:#fff;background:#25272e;box-shadow:0 0 0 1px #dc143c;}
+.pj.game .pj-tag{background:linear-gradient(145deg,#ff3b5c,#9b0a28);box-shadow:none;}
 </style>
 <script>document.documentElement.classList.add("introing");</script>
 </head>
@@ -1264,13 +1267,13 @@ body.revealed .hero>.hero-cta{animation-delay:.75s!important;}
 <!-- ── PROJECTS ── -->
 <section class="section" id="projects">
   <div class="sec-eyebrow">Portfolio</div>
-  <h2 class="sec-title">Featured <em>Projects</em></h2>
+  <h2 class="sec-title">Apps <em>&amp; Games</em></h2>
 
   <div class="pj-track" id="pjTrack">
     <article class="pj">
       <button type="button" class="pj-poster" aria-label="See full poster of Bill Generator App">
         <img src="1.png" alt="Bill Generator App poster" loading="lazy">
-        <span class="pj-num">01</span>
+        <span class="pj-tag">APP</span><span class="pj-num">01</span>
         <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
       </button>
       <div class="pj-icon"><i class="fa-solid fa-file-invoice"></i></div>
@@ -1282,7 +1285,7 @@ body.revealed .hero>.hero-cta{animation-delay:.75s!important;}
     <article class="pj">
       <button type="button" class="pj-poster" aria-label="See full poster of Tuition Management App">
         <img src="2.png" alt="Tuition Management App poster" loading="lazy">
-        <span class="pj-num">02</span>
+        <span class="pj-tag">APP</span><span class="pj-num">02</span>
         <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
       </button>
       <div class="pj-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
@@ -1294,7 +1297,7 @@ body.revealed .hero>.hero-cta{animation-delay:.75s!important;}
     <article class="pj">
       <button type="button" class="pj-poster" aria-label="See full poster of Money Tracking App">
         <img src="3.png" alt="Money Tracking App poster" loading="lazy">
-        <span class="pj-num">03</span>
+        <span class="pj-tag">APP</span><span class="pj-num">03</span>
         <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
       </button>
       <div class="pj-icon"><i class="fa-solid fa-wallet"></i></div>
@@ -1306,7 +1309,7 @@ body.revealed .hero>.hero-cta{animation-delay:.75s!important;}
     <article class="pj">
       <button type="button" class="pj-poster" aria-label="See full poster of Panditji Work Management App">
         <img src="4.png" alt="Panditji Work Management App poster" loading="lazy">
-        <span class="pj-num">04</span>
+        <span class="pj-tag">APP</span><span class="pj-num">04</span>
         <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
       </button>
       <div class="pj-icon"><i class="fa-solid fa-om"></i></div>
@@ -1318,7 +1321,7 @@ body.revealed .hero>.hero-cta{animation-delay:.75s!important;}
     <article class="pj">
       <button type="button" class="pj-poster" aria-label="See full poster of Astrology App">
         <img src="5.png" alt="Astrology App poster" loading="lazy">
-        <span class="pj-num">05</span>
+        <span class="pj-tag">APP</span><span class="pj-num">05</span>
         <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
       </button>
       <div class="pj-icon"><i class="fa-solid fa-sun"></i></div>
@@ -1330,7 +1333,7 @@ body.revealed .hero>.hero-cta{animation-delay:.75s!important;}
     <article class="pj">
       <button type="button" class="pj-poster" aria-label="See full poster of Notes App">
         <img src="6.png" alt="Notes App poster" loading="lazy">
-        <span class="pj-num">06</span>
+        <span class="pj-tag">APP</span><span class="pj-num">06</span>
         <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
       </button>
       <div class="pj-icon"><i class="fa-solid fa-note-sticky"></i></div>
@@ -1338,6 +1341,42 @@ body.revealed .hero>.hero-cta{animation-delay:.75s!important;}
       <div class="pj-chips"><span>Folders</span><span>Offline</span><span>Backup</span></div>
       <details><summary>About this app</summary><p>Noty is a clean and powerful note-taking app designed to help users capture ideas, organize notes by subjects and folders, search content quickly, and manage knowledge efficiently. It features starred notes, subject-wise organization, JSON backup & restore, offline storage, and customizable light, dark, and system themes—all within a simple, user-friendly interface.</p></details>
       <a class="pj-demo" href="https://baijuraval.github.io/Noty/" target="_blank" rel="noopener"><i class="fa-solid fa-rocket"></i> Live Demo</a>
+    </article>
+    <article class="pj game">
+      <button type="button" class="pj-poster" aria-label="See full poster of Royal Flush Three">
+        <img src="7.webp" alt="Royal Flush Three screenshot" loading="lazy">
+        <span class="pj-tag">GAME</span><span class="pj-num">07</span>
+        <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
+      </button>
+      <div class="pj-icon"><i class="fa-solid fa-crown"></i></div>
+      <h3>Royal Flush Three</h3>
+      <div class="pj-chips"><span>3-card poker</span><span>Blind and Seen</span><span>Tie-breaker</span></div>
+      <details><summary>About this game</summary><p>Classic three-card poker table game. Play Blind at half the stake or Peek to press your edge. Ties are decided by the highest-ranking suit.</p></details>
+      <a class="pj-demo" href="https://baijuraval.github.io/royal-flush-three/" target="_blank" rel="noopener"><i class="fa-solid fa-gamepad"></i> Play Now</a>
+    </article>
+    <article class="pj game">
+      <button type="button" class="pj-poster" aria-label="See full poster of Hukum Court Partners">
+        <img src="8.webp" alt="Hukum Court Partners screenshot" loading="lazy">
+        <span class="pj-tag">GAME</span><span class="pj-num">08</span>
+        <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
+      </button>
+      <div class="pj-icon"><i class="fa-solid fa-users"></i></div>
+      <h3>Hukum Court Partners</h3>
+      <div class="pj-chips"><span>4 players</span><span>Partners</span><span>Trump suit</span></div>
+      <details><summary>About this game</summary><p>A four-player card game. Partner with the player across the table, follow the lead suit, play Hukum (trump) when void, and win 7 or more of the 13 hands.</p></details>
+      <a class="pj-demo" href="https://baijuraval.github.io/hukum-court-partners/" target="_blank" rel="noopener"><i class="fa-solid fa-gamepad"></i> Play Now</a>
+    </article>
+    <article class="pj game">
+      <button type="button" class="pj-poster" aria-label="See full poster of Chowka Bara Deluxe">
+        <img src="9.webp" alt="Chowka Bara Deluxe screenshot" loading="lazy">
+        <span class="pj-tag">GAME</span><span class="pj-num">09</span>
+        <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
+      </button>
+      <div class="pj-icon"><i class="fa-solid fa-chess-board"></i></div>
+      <h3>Chowka Bara Deluxe</h3>
+      <div class="pj-chips"><span>2-4 players</span><span>Play vs AI</span><span>Indian strategy</span></div>
+      <details><summary>About this game</summary><p>A traditional 5x5 Indian strategy board game. An ancient game, a timeless battle. Play with friends or against the computer.</p></details>
+      <a class="pj-demo" href="https://baijuraval.github.io/chowka-bara-deluxe/" target="_blank" rel="noopener"><i class="fa-solid fa-gamepad"></i> Play Now</a>
     </article>
   </div>
 
