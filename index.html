@@ -999,7 +999,7 @@ body{background:var(--bg);}
 .do-card.power li span{font-size:9.5px;}
 
 /* ══ PROJECTS: SWIPE DECK ══ */
-#projects{overflow:hidden;}
+#projects,#games{overflow:hidden;}
 .pj-track{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
   margin:0 -20px;padding:10px max(11vw,calc(50% - 170px)) 30px;}
 .pj-track::-webkit-scrollbar{display:none;}
@@ -1267,9 +1267,9 @@ body.revealed .hero>.hero-cta{animation-delay:.75s!important;}
 <!-- ── PROJECTS ── -->
 <section class="section" id="projects">
   <div class="sec-eyebrow">Portfolio</div>
-  <h2 class="sec-title">Apps <em>&amp; Games</em></h2>
+  <h2 class="sec-title">Featured <em>Apps</em></h2>
 
-  <div class="pj-track" id="pjTrack">
+  <div class="pj-track" id="pjTrack" data-pj>
     <article class="pj">
       <button type="button" class="pj-poster" aria-label="See full poster of Bill Generator App">
         <img src="1.png" alt="Bill Generator App poster" loading="lazy">
@@ -1342,10 +1342,24 @@ body.revealed .hero>.hero-cta{animation-delay:.75s!important;}
       <details><summary>About this app</summary><p>Noty is a clean and powerful note-taking app designed to help users capture ideas, organize notes by subjects and folders, search content quickly, and manage knowledge efficiently. It features starred notes, subject-wise organization, JSON backup & restore, offline storage, and customizable light, dark, and system themes—all within a simple, user-friendly interface.</p></details>
       <a class="pj-demo" href="https://baijuraval.github.io/Noty/" target="_blank" rel="noopener"><i class="fa-solid fa-rocket"></i> Live Demo</a>
     </article>
+  </div>
+
+  <div class="pj-nav">
+    <button type="button" id="pjPrev" aria-label="Previous project"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="pj-dots" id="pjDots"></div>
+    <button type="button" id="pjNext" aria-label="Next project"><i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</section>
+
+<section class="section" id="games">
+  <div class="sec-eyebrow">Play</div>
+  <h2 class="sec-title">Featured <em>Games</em></h2>
+
+  <div class="pj-track" id="gmTrack" data-pj>
     <article class="pj game">
       <button type="button" class="pj-poster" aria-label="See full poster of Royal Flush Three">
         <img src="7.webp" alt="Royal Flush Three screenshot" loading="lazy">
-        <span class="pj-tag">GAME</span><span class="pj-num">07</span>
+        <span class="pj-tag">GAME</span><span class="pj-num">01</span>
         <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
       </button>
       <div class="pj-icon"><i class="fa-solid fa-crown"></i></div>
@@ -1357,7 +1371,7 @@ body.revealed .hero>.hero-cta{animation-delay:.75s!important;}
     <article class="pj game">
       <button type="button" class="pj-poster" aria-label="See full poster of Hukum Court Partners">
         <img src="8.webp" alt="Hukum Court Partners screenshot" loading="lazy">
-        <span class="pj-tag">GAME</span><span class="pj-num">08</span>
+        <span class="pj-tag">GAME</span><span class="pj-num">02</span>
         <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
       </button>
       <div class="pj-icon"><i class="fa-solid fa-users"></i></div>
@@ -1369,7 +1383,7 @@ body.revealed .hero>.hero-cta{animation-delay:.75s!important;}
     <article class="pj game">
       <button type="button" class="pj-poster" aria-label="See full poster of Chowka Bara Deluxe">
         <img src="9.webp" alt="Chowka Bara Deluxe screenshot" loading="lazy">
-        <span class="pj-tag">GAME</span><span class="pj-num">09</span>
+        <span class="pj-tag">GAME</span><span class="pj-num">03</span>
         <span class="pj-zoom"><i class="fa-solid fa-expand"></i></span>
       </button>
       <div class="pj-icon"><i class="fa-solid fa-chess-board"></i></div>
@@ -1381,9 +1395,9 @@ body.revealed .hero>.hero-cta{animation-delay:.75s!important;}
   </div>
 
   <div class="pj-nav">
-    <button type="button" id="pjPrev" aria-label="Previous project"><i class="fa-solid fa-arrow-left"></i></button>
-    <div class="pj-dots" id="pjDots"></div>
-    <button type="button" id="pjNext" aria-label="Next project"><i class="fa-solid fa-arrow-right"></i></button>
+    <button type="button" id="gmPrev" aria-label="Previous game"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="pj-dots" id="gmDots"></div>
+    <button type="button" id="gmNext" aria-label="Next game"><i class="fa-solid fa-arrow-right"></i></button>
   </div>
 </section>
 
@@ -1780,49 +1794,53 @@ if(themeBtn){
 
 <button type="button" class="pj-view" id="pjView" aria-label="Close poster" hidden><img alt=""><i class="fa-solid fa-xmark"></i></button>
 <script>
-// ── PROJECT SWIPE DECK ──
+// ── SWIPE DECKS (apps and games) ──
 (()=>{
-  const track=document.getElementById('pjTrack'), cards=[...track.children], dots=document.getElementById('pjDots'), view=document.getElementById('pjView');
-  let cur=0;
-  cards.forEach(()=>dots.appendChild(document.createElement('i')));
-  function mark(){
-    const mid=track.scrollLeft+track.clientWidth/2;
-    const off=c=>Math.abs(c.offsetLeft-cards[0].offsetLeft+cards[0].clientWidth/2+parseFloat(getComputedStyle(track).paddingLeft)-mid);
-    cur=cards.reduce((best,c,k)=>off(c)<off(cards[best])?k:best,0);
-    cards.forEach((c,k)=>c.classList.toggle('on',k===cur));
-    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur));
+  const view=document.getElementById('pjView');
+  function deck(trackId,prevId,nextId,dotsId){
+    const track=document.getElementById(trackId), cards=[...track.children], dots=document.getElementById(dotsId);
+    let cur=0;
+    cards.forEach(()=>dots.appendChild(document.createElement('i')));
+    function mark(){
+      const mid=track.scrollLeft+track.clientWidth/2;
+      const off=c=>Math.abs(c.offsetLeft-cards[0].offsetLeft+cards[0].clientWidth/2+parseFloat(getComputedStyle(track).paddingLeft)-mid);
+      cur=cards.reduce((best,c,k)=>off(c)<off(cards[best])?k:best,0);
+      cards.forEach((c,k)=>c.classList.toggle('on',k===cur));
+      [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur));
+    }
+    const go=k=>{const n=(k+cards.length)%cards.length;
+      track.scrollTo({left:cards[n].offsetLeft-cards[0].offsetLeft,behavior:'smooth'});};
+    track.addEventListener('scroll',mark,{passive:true});
+    document.getElementById(prevId).onclick=()=>go(cur-1);
+    document.getElementById(nextId).onclick=()=>go(cur+1);
+    cards.forEach(c=>c.querySelector('.pj-poster').onclick=()=>{view.querySelector('img').src=c.querySelector('img').getAttribute('src'); view.hidden=false;});
+    // first view: roll from the last card back to the first, once, to show that it slides
+    const end=()=>cards[cards.length-1].offsetLeft-cards[0].offsetLeft;
+    const nav=track.parentElement.querySelector('.pj-nav');
+    track.style.scrollSnapType='none';
+    track.scrollLeft=end();
+    const lock=on=>{track.style.overflowX=on?'hidden':''; track.style.pointerEvents=nav.style.pointerEvents=on?'none':'';};
+    const finish=()=>{lock(false); track.style.scrollSnapType=''; mark();};
+    const seen=new IntersectionObserver(([e])=>{
+      if(!e.isIntersecting) return;
+      seen.disconnect();
+      lock(true);
+      setTimeout(()=>{
+        const from=track.scrollLeft, t0=performance.now();
+        const step=now=>{
+          const p=Math.min((now-t0)/2200,1), ease=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+          track.scrollLeft=from*(1-ease);
+          if(p<1) requestAnimationFrame(step); else finish();
+        };
+        requestAnimationFrame(step);
+      },500);
+    },{threshold:.45});
+    seen.observe(track);
+    mark();
   }
-  const go=k=>{const n=(k+cards.length)%cards.length;
-    track.scrollTo({left:cards[n].offsetLeft-cards[0].offsetLeft,behavior:'smooth'});};
-  track.addEventListener('scroll',mark,{passive:true});
-  document.getElementById('pjPrev').onclick=()=>go(cur-1);
-  document.getElementById('pjNext').onclick=()=>go(cur+1);
-  cards.forEach(c=>c.querySelector('.pj-poster').onclick=()=>{view.querySelector('img').src=c.querySelector('img').getAttribute('src'); view.hidden=false;});
   view.onclick=()=>view.hidden=true;
-  // first visit: roll from the last card back to the first, to show that it slides
-  const end=()=>cards[cards.length-1].offsetLeft-cards[0].offsetLeft;
-  const nav=document.querySelector('.pj-nav');
-  track.style.scrollSnapType='none';
-  track.scrollLeft=end();
-  // lock touch and arrows while it plays, so it always completes
-  const lock=on=>{track.style.overflowX=on?'hidden':''; track.style.pointerEvents=nav.style.pointerEvents=on?'none':'';};
-  const finish=()=>{lock(false); track.style.scrollSnapType=''; mark();};
-  const seen=new IntersectionObserver(([e])=>{
-    if(!e.isIntersecting) return;
-    seen.disconnect();
-    lock(true);
-    setTimeout(()=>{
-      const from=track.scrollLeft, t0=performance.now();
-      const step=now=>{
-        const p=Math.min((now-t0)/2200,1), ease=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
-        track.scrollLeft=from*(1-ease);
-        if(p<1) requestAnimationFrame(step); else finish();
-      };
-      requestAnimationFrame(step);
-    },500);
-  },{threshold:.45});
-  seen.observe(track);
-  mark();
+  deck('pjTrack','pjPrev','pjNext','pjDots');
+  deck('gmTrack','gmPrev','gmNext','gmDots');
 })();
 </script>
 
