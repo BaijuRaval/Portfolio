@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="pillowfort:mobile-ready" content="portrait">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0e3f24">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Grand Melds">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png">
   <title>Grand Melds Twenty One — 21-Card Rummy</title>
   <style>
     @font-face {
@@ -790,5 +797,32 @@
   </div>
 
   <script src="dist/bundle.js"></script>
+  <script>
+  // PWA: offline support
+  if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
+
+  // Back button: never leave straight from a game. First press opens the menu, next press resumes.
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var title = $("title-overlay"), menu = $("menu-overlay"), rules = $("rules-overlay"), summary = $("summary-overlay");
+    var hidden = function (el) { return !el || el.classList.contains("hidden"); };
+    var playing = function () { return hidden(title) === true; };
+    history.replaceState({ root: true }, "");
+    var armed = false;
+    function arm() { if (!armed && playing()) { history.pushState({ app: true }, ""); armed = true; } }
+    new MutationObserver(function () { if (playing()) arm(); else armed = false; })
+      .observe(title, { attributes: true, attributeFilter: ["class"] });
+    arm();
+    window.addEventListener("popstate", function () {
+      if (!playing()) { armed = false; return; }      // on the title screen: normal back (leave the page)
+      if (!hidden(rules)) { $("btn-rules-close").click(); }
+      else if (!hidden(summary)) { /* round finished: stay */ }
+      else if (hidden(menu)) { $("btn-hamburger").click(); }
+      else { $("btn-menu-resume").click(); }
+      history.pushState({ app: true }, "");
+      armed = true;
+    });
+  })();
+  </script>
 </body>
 </html>
