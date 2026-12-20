@@ -1157,7 +1157,7 @@ body.revealed .hero>.hero-cta{animation-delay:.75s!important;}
       <div class="in-photo" id="inPhotoBox"><img id="inPhoto" alt=""></div>
     </div>
   </div>
-  <div class="in-text" id="inText"><h2>Baiju <em>Raval</em></h2><span id="inPct">0%</span></div>
+  <div class="in-text" id="inText"><h2>Baiju <em>Raval</em></h2></div>
 </div>
 <canvas id="bgCanvas"></canvas>
 <div class="scroll-prog" id="scrollProg"></div>
@@ -1878,7 +1878,7 @@ if(themeBtn){
   const root=document.documentElement;
   if(!root.classList.contains('introing')) return;
   const $=id=>document.getElementById(id);
-  const intro=$('intro'), box=$('inPhotoBox'), img=$('inPhoto'), fill=$('inFill'), pct=$('inPct'), text=$('inText'), ring=$('inRing');
+  const intro=$('intro'), box=$('inPhotoBox'), img=$('inPhoto'), fill=$('inFill'), text=$('inText'), ring=$('inRing');
   const dome=document.querySelector('.dome');
   intro.classList.add('hold');
   img.src=document.querySelector('.dome-photo').src;
@@ -1912,7 +1912,6 @@ if(themeBtn){
     if(done) return;
     const p=Math.min(Math.max((now-t0)/DUR,0),1);
     fill.style.strokeDashoffset=590.6*(1-p);
-    pct.textContent=Math.round(p*100)+'%';
     if(p<1) requestAnimationFrame(tick); else setTimeout(morph,250);
   })(performance.now());
   intro.addEventListener('click',end);
