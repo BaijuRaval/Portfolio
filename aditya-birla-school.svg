@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 471">
+<rect width="500" height="471" fill="none"/>
+<path d="M101 6H400V330L250 393 101 330Z" fill="#f8ce72" stroke="#080808" stroke-width="2"/>
+<path d="M250 6H400V330L250 393Z" fill="#8e211b"/>
+<rect x="101" y="6" width="299" height="61" fill="#211d1b"/>
+<g fill="#fff" font-family="Arial,sans-serif" font-size="65" font-weight="300" letter-spacing="18"><text x="139" y="56">A B P S</text></g>
+<path d="M191 280Q187 253 211 238L137 216 213 247 186 171 231 226 251 158 260 225 315 171 286 245 362 217 304 262Q310 270 309 280Z" fill="#c2a264"/>
+<path d="M8 398Q29 354 53 365Q73 343 93 355Q168 414 250 414Q332 414 407 355Q427 343 447 365Q471 354 492 398L493 422 465 410Q453 440 430 428L405 400Q329 466 250 466Q171 466 95 400L70 428Q47 440 35 410L7 422Z" fill="#8e211b" stroke="#8e211b" stroke-width="3"/>
+<g fill="#fff" font-family="Georgia,serif" font-size="30"><text x="108" y="411" transform="rotate(17 108 411)">सा</text><text x="152" y="426" transform="rotate(12 152 426)">विद्या या विमुक्तये</text></g>
+<g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M19 380l46 25M30 369l48 27M42 359l46 28M454 359l-48 28M466 369l-48 27M480 380l-46 25"/></g>
+</svg>
